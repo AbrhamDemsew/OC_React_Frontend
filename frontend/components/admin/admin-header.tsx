@@ -14,7 +14,7 @@ import { GraduationCap, LogOut, User, Settings, BarChart, Megaphone } from "luci
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { AdminProfile } from "@/lib/mock-data"
 import Link from "next/link"
-
+import React from "react";
 interface AdminHeaderProps {
   profile: AdminProfile
   onLogout: () => void
@@ -57,57 +57,65 @@ export function AdminHeader({ profile, onLogout }: AdminHeaderProps) {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                <Avatar>
-                  <AvatarImage src={profile.profileImage || "/placeholder.svg"} alt={profile.name} />
-                  <AvatarFallback>
-                    {profile.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel>
-                <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium">{profile.name}</p>
-                  <p className="text-xs text-muted-foreground">{profile.role}</p>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/admin/profile">
-                  <User className="mr-2 h-4 w-4" />
-                  Profile
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/admin/reports">
-                  <BarChart className="mr-2 h-4 w-4" />
-                  Reports
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/admin/announcements">
-                  <Megaphone className="mr-2 h-4 w-4" />
-                  Announcements
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="mr-2 h-4 w-4" />
-                Settings
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={onLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                Logout
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {(() => {
+            const [open, setOpen] = React.useState(false);
+            const dropdownRef = React.useRef(null);
+            React.useEffect(() => {
+              function handleClickOutside(e) {
+                if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+                  setOpen(false);
+                }
+              }
+              document.addEventListener("mousedown", handleClickOutside);
+              return () => document.removeEventListener("mousedown", handleClickOutside);
+            }, []);
+            return (
+              <div style={{position: 'relative'}} ref={dropdownRef}>
+                <Button variant="ghost" className="relative h-10 w-10 rounded-full" onClick={() => setOpen((v) => !v)}>
+                  <Avatar>
+                    <AvatarImage src={profile.profileImage || "/placeholder.svg"} alt={profile.name} />
+                    <AvatarFallback>
+                      {profile.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
+                    </AvatarFallback>
+                  </Avatar>
+                </Button>
+                {open && (
+                  <div
+                    className="absolute right-0 mt-2 min-w-[14rem] rounded-lg border border-border bg-white dark:bg-black text-black dark:text-white shadow-lg z-[99999] p-3"
+                    style={{
+                      top: '48px',
+                      border: '1px solid #ccc',
+                      background: 'var(--popover, white)',
+                      color: 'var(--popover-foreground, black)',
+                    }}
+                  >
+                    <div className="font-bold text-base mb-2">{profile.name}</div>
+                    <div className="text-xs text-muted-foreground mb-2">{profile.role}</div>
+                    <hr className="my-2 border-border" />
+                    <Link href="/admin/profile" className="flex items-center gap-2 py-1.5 text-inherit no-underline hover:text-primary">
+                      <User className="mr-2 h-4 w-4" /> Profile
+                    </Link>
+                    <Link href="/admin/reports" className="flex items-center gap-2 py-1.5 text-inherit no-underline hover:text-primary">
+                      <BarChart className="mr-2 h-4 w-4" /> Reports
+                    </Link>
+                    <Link href="/admin/announcements" className="flex items-center gap-2 py-1.5 text-inherit no-underline hover:text-primary">
+                      <Megaphone className="mr-2 h-4 w-4" /> Announcements
+                    </Link>
+                    <Link href="/admin/settings" className="flex items-center gap-2 py-1.5 text-inherit no-underline hover:text-primary">
+                      <Settings className="mr-2 h-4 w-4" /> Settings
+                    </Link>
+                    <hr className="my-2 border-border" />
+                    <div onClick={onLogout} className="flex items-center gap-2 py-1.5 text-red-600 cursor-pointer hover:underline">
+                      <LogOut className="mr-2 h-4 w-4" /> Logout
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
       </div>
     </header>
