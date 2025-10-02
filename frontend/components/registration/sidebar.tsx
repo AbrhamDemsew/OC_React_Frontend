@@ -17,6 +17,7 @@ import {
   Power,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
@@ -80,7 +81,7 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayme
                   <GraduationCap className="h-5 w-5 text-sidebar-primary-foreground" />
                 </div>
                 <div>
-                  <h1 className="text-sm font-semibold text-sidebar-foreground">Registration Hub</h1>
+                  <h1 className="text-sm font-semibold text-sidebar-foreground">Registration Office</h1>
                 </div>
               </div>
             )}
@@ -133,6 +134,7 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayme
 
           {/* Bottom Navigation */}
           <div className="border-t border-sidebar-border p-2 space-y-1">
+           
             {bottomNavItems.map((item) => {
               const Icon = item.icon
               const isActive = activeTab === item.id

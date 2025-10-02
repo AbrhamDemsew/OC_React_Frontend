@@ -11,65 +11,70 @@ import { NewStudentRegistration } from "@/components/registration/new-student-re
 import { AcademicRecords } from "@/components/registration/academic-records"
 import { SemesterTracking } from "@/components/registration/semester-tracking"
 import { Sidebar } from "@/components/registration/sidebar"
+import { RegistrationHeader } from "@/components/registration/header"
 import { ProfilePage } from "@/components/registration/profile-page"
 import { SettingsPage } from "@/components/registration/settings-page"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { UserPlus, FileEdit, CreditCard, FileText, BookOpen, ClipboardList } from "lucide-react"
 
+type TabType =
+  | "overview"
+  | "new-student"
+  | "register"
+  | "add-drop"
+  | "payments"
+  | "schedules"
+  | "reports"
+  | "academic"
+  | "semester"
+  | "profile"
+  | "settings"
 export default function RegistrationPortal() {
-  const [activeTab, setActiveTab] = useState<
-    | "overview"
-    | "new-student"
-    | "register"
-    | "add-drop"
-    | "payments"
-    | "schedules"
-    | "reports"
-    | "academic"
-    | "semester"
-    | "profile"
-    | "settings"
-  >("overview")
+  const [activeTab, setActiveTab] = useState<TabType>("overview")
+  // Wrapper to ensure type safety for setActiveTab
+  const handleSetActiveTab = (tab: string) => {
+    setActiveTab(tab as TabType)
+  }
 
   const pendingRequests = dataStore.getPendingAddDropRequests().length
   const pendingPayments = dataStore.getPayments().filter((p) => p.status === "pending").length
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        pendingRequests={pendingRequests}
-        pendingPayments={pendingPayments}
-      />
+    <>
+      <RegistrationHeader setActiveTab={handleSetActiveTab} />
+      <div className="flex min-h-screen bg-background">
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={handleSetActiveTab}
+          pendingRequests={pendingRequests}
+          pendingPayments={pendingPayments}
+        />
 
-      <main className="flex-1 lg:ml-64 transition-all duration-300">
-        <div className="container mx-auto px-6 py-8">
-          {/* Content */}
-          {activeTab === "overview" && (
-            <div className="space-y-6">
-              <div>
-                <h2 className="text-2xl font-semibold text-foreground mb-2">Dashboard Overview</h2>
-                <p className="text-muted-foreground">Quick access to registration tasks and statistics</p>
-              </div>
+        <main className="flex-1 lg:ml-64 transition-all duration-300">
+          <div className="container mx-auto px-6 py-8">
+            {/* Content */}
+            {activeTab === "overview" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-semibold text-foreground mb-2">Dashboard Overview</h2>
+                  <p className="text-muted-foreground">Quick access to registration tasks and statistics</p>
+                </div>
 
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <FileEdit className="h-5 w-5 text-chart-1" />
-                      Pending Requests
-                    </CardTitle>
-                    <CardDescription>Add/Drop requests awaiting processing</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-3xl font-bold text-foreground">{pendingRequests}</div>
-                    <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("add-drop")}>
-                      Process requests →
-                    </Button>
-                  </CardContent>
-                </Card>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <FileEdit className="h-5 w-5 text-chart-1" />
+                        Pending Requests
+                      </CardTitle>
+                      <CardDescription>Add/Drop requests awaiting processing</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-3xl font-bold text-foreground">{pendingRequests}</div>
+                      <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("add-drop")}>Process requests →</Button>
+                    </CardContent>
+                  </Card>
 
                 <Card>
                   <CardHeader>
@@ -195,6 +200,7 @@ export default function RegistrationPortal() {
           {activeTab === "settings" && <SettingsPage />}
         </div>
       </main>
-    </div>
+      </div>
+    </>
   )
 }

@@ -25,23 +25,21 @@ const ThemeProviderContext = React.createContext<ThemeProviderState>(initialStat
 export function ThemeProvider({
   children,
   defaultTheme = "system",
-  storageKey = "vite-ui-theme",
+  storageKey = "registration-portal-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = React.useState<Theme>(() => (localStorage.getItem(storageKey) as Theme) || defaultTheme)
+  const [theme, setTheme] = React.useState<Theme>(() => (typeof window !== "undefined" ? (localStorage.getItem(storageKey) as Theme) : defaultTheme) || defaultTheme)
+  const [hasMounted, setHasMounted] = React.useState(false)
 
   React.useEffect(() => {
+    setHasMounted(true)
     const root = window.document.documentElement
-
     root.classList.remove("light", "dark")
-
     if (theme === "system") {
       const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-
       root.classList.add(systemTheme)
       return
     }
-
     root.classList.add(theme)
   }, [theme])
 
@@ -52,6 +50,8 @@ export function ThemeProvider({
       setTheme(theme)
     },
   }
+
+  if (!hasMounted) return null
 
   return (
     <ThemeProviderContext.Provider {...props} value={value}>
