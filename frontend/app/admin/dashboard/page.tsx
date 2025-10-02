@@ -52,13 +52,6 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AdminHeader
-        profile={mockAdminProfile}
-        onLogout={() => {
-          logout()
-          router.push("/")
-        }}
-      />
 
       <main className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8">

@@ -29,7 +29,6 @@ export default function AdminStudentsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AdminHeader profile={mockAdminProfile} onLogout={handleLogout} />
 
       <main className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8 flex items-center justify-between">
