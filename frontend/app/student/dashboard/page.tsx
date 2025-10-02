@@ -17,24 +17,24 @@ export default function StudentDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
   useEffect(() => {
-    console.log("[v0] Student dashboard - checking authentication")
+    console.log("Student dashboard - checking authentication")
     const checkAuth = () => {
       if (typeof window === "undefined" || !window.localStorage) {
-        console.log("[v0] localStorage not available")
+        console.log("localStorage not available")
         return
       }
 
       const userJson = localStorage.getItem("currentUser")
-      console.log("[v0] Raw localStorage data:", userJson)
+      console.log("Raw localStorage data:", userJson)
 
       const user = getCurrentUser()
-      console.log("[v0] Parsed user:", user)
+      console.log("Parsed user:", user)
 
       if (!user || user.role !== "student") {
-        console.log("[v0] No valid student user found, redirecting to login")
+        console.log("No valid student user found, redirecting to login")
         router.push("/")
       } else {
-        console.log("[v0] Student authenticated successfully")
+        console.log("Student authenticated successfully")
         setIsAuthenticated(true)
       }
       setIsLoading(false)

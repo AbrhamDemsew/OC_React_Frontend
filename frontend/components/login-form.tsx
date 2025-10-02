@@ -50,6 +50,11 @@ export function LoginForm() {
           case "admin":
             window.location.href = "/admin/dashboard"
             break
+          case "registration":
+            // Set authentication cookie for registration staff (expires in 1 day)
+            document.cookie = `registration-auth=true; path=/; max-age=86400`;
+            window.location.href = "/registration"
+            break
         }
       } else {
         console.log("[v0] Authentication failed - no user found")
@@ -125,6 +130,7 @@ export function LoginForm() {
             <p>Student: student@oromia.edu.et / student123</p>
             <p>Teacher: teacher@oromia.edu.et / teacher123</p>
             <p>Admin: admin@oromia.edu.et / admin123</p>
+            <p>Registration: staff@oromia.edu.et / staff123</p>
           </div>
         </div>
       </CardContent>

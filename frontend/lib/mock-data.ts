@@ -13,6 +13,18 @@ export interface Course {
   status?: "completed" | "in-progress" | "available"
 }
 
+
+
+export const registrationStaff = [
+  {
+    email: "staff@oromia.edu.et",
+    password: "staff123",
+    role: "registration"
+  }
+];
+
+
+
 export interface StudentProfile {
   id: string
   studentId: string
