@@ -14,6 +14,7 @@ import {
   Settings,
   Menu,
   X,
+  Power,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -45,6 +46,13 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayme
     { id: "profile", label: "Profile", icon: User },
     { id: "settings", label: "Settings", icon: Settings },
   ]
+
+  // Logout handler for registration portal
+  const handleLogout = () => {
+    document.cookie = "registration-auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+    localStorage.removeItem("currentUser");
+    window.location.href = ("/");
+  };
 
   return (
     <>
@@ -149,6 +157,18 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayme
                 </Button>
               )
             })}
+            {/* Logout Button */}
+            <Button
+              variant="destructive"
+              className={cn(
+                "w-full justify-start gap-3 mt-2",
+                isCollapsed && "justify-center px-2"
+              )}
+              onClick={handleLogout}
+            >
+              <Power className="h-5 w-5 shrink-0" />
+              {!isCollapsed && <span className="flex-1 text-left">Logout</span>}
+            </Button>
           </div>
         </div>
       </aside>
