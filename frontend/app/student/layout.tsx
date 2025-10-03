@@ -1,21 +1,36 @@
+"use client";
 import type React from "react"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import "../globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Sidebar } from "@/components/student/sidebar"
+import { useState } from "react"
+import { Menu } from "lucide-react"
 
 export default function StudentLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <ThemeProvider defaultTheme="dark" storageKey="student-portal-theme">
-          <div className="grid min-h-screen" style={{ gridTemplateColumns: '260px 1fr' }}>
-            <Sidebar />
+          {/* Mobile menu button */}
+          <button
+            className="fixed top-4 left-4 z-50 p-2 rounded-md bg-background border shadow-lg lg:hidden"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open sidebar menu"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+          <div
+            className="min-h-screen grid grid-cols-1 lg:grid-cols-[260px_1fr]"
+          >
+            {/* Sidebar for desktop, overlay for mobile */}
+            <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
             <main className="w-full">
               {children}
             </main>
