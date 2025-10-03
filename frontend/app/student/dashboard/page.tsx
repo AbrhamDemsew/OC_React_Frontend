@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { getCurrentUser, logout } from "@/lib/auth"
-import { StudentHeader } from "@/components/student/student-header"
+// import { StudentHeader } from "@/components/student/student-header"
 import { StudentStats } from "@/components/student/student-stats"
 import { CurrentCourses } from "@/components/student/current-courses"
 import { AcademicOverview } from "@/components/student/academic-overview"
@@ -53,41 +53,32 @@ export default function StudentDashboard() {
   }
 
   if (!isAuthenticated) {
-    return null
+    return null;
   }
 
-  const currentCourses = mockAcademicHistory.filter((course) => course.status === "in-progress")
+  // For demo, assume current courses are those in mockAcademicHistory with status 'in-progress'
+  const currentCourses = mockAcademicHistory.filter((course) => course.status === "in-progress");
 
   return (
-    <div className="min-h-screen bg-background">
-      <StudentHeader
-        profile={mockStudentProfile}
-        onLogout={() => {
-          logout()
-          router.push("/")
-        }}
-      />
+    <main className="container mx-auto px-4 py-8 max-w-7xl">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-balance mb-2">
+          Welcome back, {mockStudentProfile.name.split(" ")[0]}!
+        </h1>
+        <p className="text-muted-foreground">Here's your academic overview</p>
+      </div>
 
-      <main className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-balance mb-2">
-            Welcome back, {mockStudentProfile.name.split(" ")[0]}!
-          </h1>
-          <p className="text-muted-foreground">Here's your academic overview</p>
+      <StudentStats profile={mockStudentProfile} currentCourses={currentCourses.length} />
+
+      <div className="grid gap-6 lg:grid-cols-3 mt-6">
+        <div className="lg:col-span-2 space-y-6">
+          <CurrentCourses courses={currentCourses} />
+          <AcademicOverview history={mockAcademicHistory} />
         </div>
-
-        <StudentStats profile={mockStudentProfile} currentCourses={currentCourses.length} />
-
-        <div className="grid gap-6 lg:grid-cols-3 mt-6">
-          <div className="lg:col-span-2 space-y-6">
-            <CurrentCourses courses={currentCourses} />
-            <AcademicOverview history={mockAcademicHistory} />
-          </div>
-          <div>
-            <QuickActions />
-          </div>
+        <div>
+          <QuickActions />
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
