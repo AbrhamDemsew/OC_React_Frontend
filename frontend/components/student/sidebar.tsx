@@ -7,16 +7,19 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
+
+// Sidebar items as per Figma sidebar.png
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: GraduationCap, href: "/student/dashboard" },
-  { id: "courses", label: "Courses", icon: BookOpen, href: "/student/courses" },
-  { id: "grades", label: "Grades", icon: ClipboardList, href: "/student/grades" },
-  { id: "transcript", label: "Transcript", icon: FileText, href: "/student/transcript" },
-  { id: "registration", label: "Registration", icon: FileEdit, href: "/student/registration" },
+  { id: "profile", label: "Student Profile", icon: User, href: "/student/profile" },
+  { id: "history", label: "Academic History", icon: FileText, href: "/student/grades" },
+  { id: "curriculum", label: "Curriculum", icon: BookOpen, href: "/student/courses" },
+  { id: "audit", label: "Course Audit", icon: ClipboardList, href: "/student/transcript" },
+  { id: "payment", label: "Check Payment", icon: FileEdit, href: "/student/registration" },
 ];
 
+// Only settings at the bottom, logout is separate
 const bottomNavItems = [
-  { id: "profile", label: "Profile", icon: User, href: "/student/profile" },
   { id: "settings", label: "Settings", icon: Settings, href: "/student/settings" },
 ];
 
