@@ -166,7 +166,8 @@ export function NewStudentRegistration() {
                 <CardDescription>Enter the new student's details for Distance Program</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                {/* Photo Upload Section */}
+                {/* ...existing code for Degree form fields (without student photo and student ID)... */}
+                {/* Student Photo (TVET only) */}
                 <div className="space-y-2">
                   <Label>Student Photo</Label>
                   <div className="flex items-center gap-4">
@@ -183,6 +184,8 @@ export function NewStudentRegistration() {
                     </div>
                   </div>
                 </div>
+
+             
 
                 {/* Basic Information */}
                 <div className="grid gap-4 md:grid-cols-2">
@@ -384,39 +387,11 @@ export function NewStudentRegistration() {
                 </div>
 
                 {/* Best 7 Subjects */}
-                <div className="space-y-4">
-                  <Label>Best 7 Subjects and Grades *</Label>
-                  {formData.previousSubjects.map((_, index) => (
-                    <div key={index} className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Input
-                          placeholder={`Subject ${index + 1}`}
-                          value={formData.previousSubjects[index].subject}
-                          onChange={(e) => {
-                            const newSubjects = [...formData.previousSubjects]
-                            newSubjects[index].subject = e.target.value
-                            setFormData({ ...formData, previousSubjects: newSubjects })
-                          }}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Input
-                          placeholder="Grade"
-                          value={formData.previousSubjects[index].grade}
-                          onChange={(e) => {
-                            const newSubjects = [...formData.previousSubjects]
-                            newSubjects[index].grade = e.target.value
-                            setFormData({ ...formData, previousSubjects: newSubjects })
-                          }}
-                          required
-                        />
-                      </div>
-                    </div>
-                  ))}
+                {/* Removed misplaced Department of TVET section */}
+                {/* Best 7 Subjects and Grades fields should be rendered here if needed, with proper event handlers */}
+                <div className="flex justify-end mt-8">
+                  <Button type="submit" className="px-8 py-3 text-lg font-semibold">Register</Button>
                 </div>
-
-                {/* Rest of the form remains the same */}
               </CardContent>
             </Card>
           </form>
@@ -433,6 +408,52 @@ export function NewStudentRegistration() {
                 <CardDescription>Enter the new student's details for TVET Program</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
+                {/* TVET Department Selection */}
+                <div className="space-y-2">
+                     {/* Student ID (TVET only) */}
+                <div className="space-y-2">
+                </div>
+                {/* Photo Upload Section */}
+                <div className="space-y-2">
+                  <Label>Student Photo</Label>
+                  <div className="flex items-center gap-4">
+                    <div className="h-24 w-24 rounded-lg border-2 border-dashed border-border flex items-center justify-center overflow-hidden bg-muted">
+                      {photoPreview ? (
+                        <img src={photoPreview} alt="Preview" className="h-full w-full object-cover" />
+                      ) : (
+                        <Upload className="h-8 w-8 text-muted-foreground" />
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <Input type="file" accept="image/*" onChange={handlePhotoChange} className="cursor-pointer" />
+                      <p className="text-xs text-muted-foreground mt-1">Upload a passport-sized photo</p>
+                    </div>
+                  </div>
+                </div>
+                    <Label htmlFor="studentId">Student ID *</Label>
+                    
+                  <Input
+                    id="studentId"
+                    placeholder="2024-00005"
+                    value={formData.studentId}
+                    onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
+                    required
+                  />
+                  <Label htmlFor="tvetDepartment">Department *</Label>
+                  <Select value={formData.tvetDepartment || ""} onValueChange={(value) => setFormData({ ...formData, tvetDepartment: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select department" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Information Technology">Information Technology</SelectItem>
+                      <SelectItem value="Data base Administration">Data base Administration</SelectItem>
+                      <SelectItem value="Building Electrical Installation">Building Electrical Installation</SelectItem>
+                      <SelectItem value="Marketing & sales management">Marketing & sales management</SelectItem>
+                      <SelectItem value="Pharmacy">Pharmacy</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 {/* Program Type Selection */}
                 <div className="space-y-2">
                   <Label htmlFor="programType">Program Type *</Label>
@@ -444,16 +465,148 @@ export function NewStudentRegistration() {
                       <SelectItem value="regular">Regular</SelectItem>
                       <SelectItem value="extension">Extension</SelectItem>
                       <SelectItem value="weekend">Weekend</SelectItem>
+                      <SelectItem value="weekend2">Weekend 2</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
-                {/* Similar personal information fields as Degree form */}
-                {/* ... */}
+                {/* Full Name (English & Amharic) */}
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="fullNameEnglish">Full Name (English) *</Label>
+                    <Input
+                      id="fullNameEnglish"
+                      value={formData.fullNameEnglish || ""}
+                      onChange={(e) => setFormData({ ...formData, fullNameEnglish: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="fullNameAmharic">Full Name (Amharic)</Label>
+                    <Input
+                      id="fullNameAmharic"
+                      value={formData.fullNameAmharic || ""}
+                      onChange={(e) => setFormData({ ...formData, fullNameAmharic: e.target.value })}
+                    />
+                  </div>
+                </div>
 
-                {/* TVET Specific Level Selection */}
+                {/* Place of Birth, Region, Zone */}
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="placeOfBirth">Place of Birth *</Label>
+                    <Input
+                      id="placeOfBirth"
+                      value={formData.placeOfBirth}
+                      onChange={(e) => setFormData({ ...formData, placeOfBirth: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="region">Region *</Label>
+                    <Input
+                      id="region"
+                      value={formData.region}
+                      onChange={(e) => setFormData({ ...formData, region: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="zone">Zone *</Label>
+                    <Input
+                      id="zone"
+                      value={formData.zone}
+                      onChange={(e) => setFormData({ ...formData, zone: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Date of Birth, Sex, Age, Country, Kebele */}
+                <div className="grid gap-4 md:grid-cols-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="dateOfBirth">Date of Birth *</Label>
+                    <Input
+                      id="dateOfBirth"
+                      value={formData.dateOfBirth || ""}
+                      onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="sex">Sex *</Label>
+                    <Select value={formData.sex} onValueChange={(value) => setFormData({ ...formData, sex: value })}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select sex" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="male">Male</SelectItem>
+                        <SelectItem value="female">Female</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="age">Age *</Label>
+                    <Input
+                      id="age"
+                      type="number"
+                      value={formData.age}
+                      onChange={(e) => setFormData({ ...formData, age: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="country">Country *</Label>
+                    <Input
+                      id="country"
+                      value={formData.country}
+                      onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="kebele">Kebele *</Label>
+                    <Input
+                      id="kebele"
+                      value={formData.kebele}
+                      onChange={(e) => setFormData({ ...formData, kebele: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Phone, Emergency Person Name, Emergency Person Phone */}
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number *</Label>
+                    <Input
+                      id="phone"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="emergencyPersonName">Emergency Person Name</Label>
+                    <Input
+                      id="emergencyPersonName"
+                      value={formData.emergencyPersonName}
+                      onChange={(e) => setFormData({ ...formData, emergencyPersonName: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="emergencyPersonPhone">Emergency Person Phone</Label>
+                    <Input
+                      id="emergencyPersonPhone"
+                      value={formData.emergencyPersonPhone}
+                      onChange={(e) => setFormData({ ...formData, emergencyPersonPhone: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                {/* TVET Level Selection */}
                 <div className="space-y-2">
-                  <Label htmlFor="level">Level *</Label>
+                  <Label htmlFor="level">Program Level *</Label>
                   <Select value={formData.level} onValueChange={(value) => setFormData({ ...formData, level: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select level" />
@@ -467,42 +620,43 @@ export function NewStudentRegistration() {
                   </Select>
                 </div>
 
-                {/* Previous Level Grades (shown only for Level II and above) */}
-                {formData.level !== "1" && (
-                  <div className="space-y-4">
-                    <Label>Previous Level Best 7 Subjects and Grades *</Label>
-                    {formData.previousLevelGrades.map((_, index) => (
-                      <div key={index} className="grid gap-4 md:grid-cols-2">
-                        <div className="space-y-2">
-                          <Input
-                            placeholder={`Subject ${index + 1}`}
-                            value={formData.previousLevelGrades[index].subject}
-                            onChange={(e) => {
-                              const newGrades = [...formData.previousLevelGrades]
-                              newGrades[index].subject = e.target.value
-                              setFormData({ ...formData, previousLevelGrades: newGrades })
-                            }}
-                            required
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Input
-                            placeholder="Grade"
-                            value={formData.previousLevelGrades[index].grade}
-                            onChange={(e) => {
-                              const newGrades = [...formData.previousLevelGrades]
-                              newGrades[index].grade = e.target.value
-                              setFormData({ ...formData, previousLevelGrades: newGrades })
-                            }}
-                            required
-                          />
-                        </div>
+                {/* Best 7 Subjects and Grades */}
+                <div className="space-y-4">
+                  <Label>The best seven subjects and grades *</Label>
+                  {formData.previousLevelGrades.map((_, index) => (
+                    <div key={index} className="grid gap-4 md:grid-cols-2">
+                      <div className="space-y-2">
+                        <Input
+                          placeholder={`Subject ${index + 1}`}
+                          value={formData.previousLevelGrades[index].subject}
+                          onChange={(e) => {
+                            const newGrades = [...formData.previousLevelGrades]
+                            newGrades[index].subject = e.target.value
+                            setFormData({ ...formData, previousLevelGrades: newGrades })
+                          }}
+                          required
+                        />
                       </div>
-                    ))}
-                  </div>
-                )}
+                      <div className="space-y-2">
+                        <Input
+                          placeholder="Grade"
+                          value={formData.previousLevelGrades[index].grade}
+                          onChange={(e) => {
+                            const newGrades = [...formData.previousLevelGrades]
+                            newGrades[index].grade = e.target.value
+                            setFormData({ ...formData, previousLevelGrades: newGrades })
+                          }}
+                          required
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
 
-                {/* Rest of the form remains the same */}
+                {/* Submit Button */}
+                <div className="flex justify-end">
+                  <Button type="submit">Register TVET Student</Button>
+                </div>
               </CardContent>
             </Card>
           </form>
