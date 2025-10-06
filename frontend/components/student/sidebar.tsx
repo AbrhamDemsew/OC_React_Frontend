@@ -189,7 +189,6 @@ export function Sidebar({ isOpen = false, onClose }: { isOpen?: boolean; onClose
             <span className="flex-1 text-left">Logout</span>
           </Button>
           <div className="mt-4 flex justify-center">
-            <ThemeToggle />
           </div>
         </div>
       </aside>
