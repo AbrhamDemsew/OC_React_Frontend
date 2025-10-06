@@ -4,11 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
+  /* Use Tailwind's stone-100 for background and card in light mode */
+  --background: #f5f5f4;
   --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
+  --card: #f5f5f4;
   --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
+  --popover: #f5f5f4;
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
