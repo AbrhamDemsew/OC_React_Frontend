@@ -61,7 +61,30 @@ export default function RegistrationPortal() {
                   <p className="text-muted-foreground">Quick access to registration tasks and statistics</p>
                 </div>
 
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                  {/* Registered Students This Semester Card */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <BookOpen className="h-5 w-5 text-blue-500" />
+                        Registered This Semester
+                      </CardTitle>
+                      <CardDescription>Students registered for the current semester</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-3xl font-bold text-foreground">
+                        {(() => {
+                          const now = new Date();
+                          const year = now.getFullYear();
+                          // Assume 'Fall' for Aug-Dec, 'Spring' for Jan-Jul
+                          const month = now.getMonth() + 1;
+                          const semester = month >= 8 ? 'Fall' : 'Spring';
+                          return dataStore.getSemesterEnrollments().filter(e => e.year === year && e.semester === semester && e.status === 'enrolled').length;
+                        })()}
+                      </div>
+                      <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("register")}>View registrations →</Button>
+                    </CardContent>
+                  </Card>
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">

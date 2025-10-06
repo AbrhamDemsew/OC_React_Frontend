@@ -1,15 +1,57 @@
 "use client"
 
+
+import { useState, useRef } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { User, Mail, Phone, MapPin, Calendar, Shield, FileText, CreditCard, BookOpen } from "lucide-react"
+import { User, Mail, Phone, MapPin, Calendar, Shield, FileText, CreditCard, BookOpen, Upload } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "../ui/label"
+
 
 export function ProfilePage() {
+  // Demo state (replace with real user data in production)
+  const [editMode, setEditMode] = useState(false)
+  const [profile, setProfile] = useState({
+    firstName: "Sarah",
+    lastName: "Johnson",
+    email: "sarah.johnson@university.edu",
+    phone: "+1 (555) 123-4567",
+    office: "Administration Building, Room 205",
+    officeHours: "Mon-Fri, 9:00 AM - 5:00 PM",
+    photoUrl: "",
+  })
+  const [photoPreview, setPhotoPreview] = useState<string>("")
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result as string)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  const handleSave = () => {
+    setEditMode(false)
+    // Save logic here (API call, etc.)
+  }
+
+  const handleCancel = () => {
+    setEditMode(false)
+    setPhotoPreview("")
+    // Optionally reset form to original values
+  }
+
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-semibold text-foreground mb-2">Staff Profile</h2>
-        <p className="text-muted-foreground">View your profile information and access details</p>
+        <p className="text-muted-foreground">View and update your profile information</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -17,10 +59,31 @@ export function ProfilePage() {
         <Card className="lg:col-span-1">
           <CardHeader>
             <div className="flex flex-col items-center text-center">
-              <div className="h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                <User className="h-12 w-12 text-primary" />
+              <div className="h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center mb-4 overflow-hidden">
+                {photoPreview || profile.photoUrl ? (
+                  <img src={photoPreview || profile.photoUrl} alt="Profile" className="h-24 w-24 object-cover rounded-full" />
+                ) : (
+                  <User className="h-12 w-12 text-primary" />
+                )}
+                {editMode && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="absolute mt-20 ml-16 rounded-full shadow"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="h-4 w-4" />
+                  </Button>
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  className="hidden"
+                  onChange={handlePhotoChange}
+                />
               </div>
-              <CardTitle className="text-xl">Sarah Johnson</CardTitle>
+              <CardTitle className="text-xl">{profile.firstName} {profile.lastName}</CardTitle>
               <CardDescription>Registration Staff</CardDescription>
               <Badge className="mt-2" variant="secondary">
                 Active
@@ -47,46 +110,91 @@ export function ProfilePage() {
 
         {/* Contact Information */}
         <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Contact Information</CardTitle>
-            <CardDescription>Your contact details and office location</CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle>Contact Information</CardTitle>
+              <CardDescription>Your contact details and office location</CardDescription>
+            </div>
+            {!editMode && (
+              <Button variant="outline" size="sm" onClick={() => setEditMode(true)}>
+                Edit
+              </Button>
+            )}
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
+            <form
+              onSubmit={e => {
+                e.preventDefault();
+                handleSave();
+              }}
+              className="grid gap-6 sm:grid-cols-2"
+            >
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Mail className="h-4 w-4" />
-                  <span className="text-sm font-medium">Email Address</span>
-                </div>
-                <p className="text-foreground">sarah.johnson@university.edu</p>
+                <label htmlFor="firstName" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">First Name</label>
+                <Input
+                  id="firstName"
+                  value={profile.firstName}
+                  disabled={!editMode}
+                  onChange={e => setProfile(p => ({ ...p, firstName: e.target.value }))}
+                />
               </div>
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Phone className="h-4 w-4" />
-                  <span className="text-sm font-medium">Phone Number</span>
-                </div>
-                <p className="text-foreground">+1 (555) 123-4567</p>
+                <label htmlFor="lastName" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Last Name</label>
+                <Input
+                  id="lastName"
+                  value={profile.lastName}
+                  disabled={!editMode}
+                  onChange={e => setProfile(p => ({ ...p, lastName: e.target.value }))}
+                />
               </div>
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <MapPin className="h-4 w-4" />
-                  <span className="text-sm font-medium">Office Location</span>
-                </div>
-                <p className="text-foreground">Administration Building, Room 205</p>
+                <label htmlFor="email" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Email Address</label>
+                <Input
+                  id="email"
+                  value={profile.email}
+                  disabled={!editMode}
+                  onChange={e => setProfile(p => ({ ...p, email: e.target.value }))}
+                />
               </div>
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Calendar className="h-4 w-4" />
-                  <span className="text-sm font-medium">Office Hours</span>
-                </div>
-                <p className="text-foreground">Mon-Fri, 9:00 AM - 5:00 PM</p>
+                <label htmlFor="phone" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Phone Number</label>
+                <Input
+                  id="phone"
+                  value={profile.phone}
+                  disabled={!editMode}
+                  onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))}
+                />
               </div>
-            </div>
+              <div className="space-y-2">
+                <label htmlFor="office" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Office Location</label>
+                <Input
+                  id="office"
+                  value={profile.office}
+                  disabled={!editMode}
+                  onChange={e => setProfile(p => ({ ...p, office: e.target.value }))}
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="officeHours" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Office Hours</label>
+                <Input
+                  id="officeHours"
+                  value={profile.officeHours}
+                  disabled={!editMode}
+                  onChange={e => setProfile(p => ({ ...p, officeHours: e.target.value }))}
+                />
+              </div>
+              {editMode && (
+                <div className="col-span-2 flex gap-4 mt-4">
+                  <Button type="submit" variant="default">Save</Button>
+                  <Button type="button" variant="outline" onClick={handleCancel}>Cancel</Button>
+                </div>
+              )}
+            </form>
           </CardContent>
         </Card>
       </div>
 
-      {/* Permissions & Access */}
+  {/* Permissions & Access */}
       <Card>
         <CardHeader>
           <CardTitle>Permissions & Access</CardTitle>

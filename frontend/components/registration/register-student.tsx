@@ -157,7 +157,7 @@ export default function RegisterStudent() {
         {/* Student details after search/select */}
         {selectedStudent && (
           <div className="mt-8 flex justify-end">
-            <div className="p-8 rounded-xl border-2 border-border bg-[#23272f] w-full max-w-2xl relative">
+            <div className="p-8 rounded-xl border-2 border-border bg-card w-full max-w-2xl relative transition-colors">
               <div className="flex items-start justify-between mb-4">
                 <div>
                   <p className="font-bold text-2xl text-foreground">
