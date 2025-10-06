@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -7,346 +8,290 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Search, Plus, AlertCircle, CheckCircle2, Users, BookOpen } from "lucide-react"
+import { Search, AlertCircle, CheckCircle2, User, Building2, Loader2 } from "lucide-react"
 import { dataStore } from "@/lib/data-store"
-import type { Student, CourseSection, Course, Registration } from "@/lib/types"
+import type { Student } from "@/lib/types"
 
-export function RegisterStudent() {
+const DEPARTMENTS = [
+  "Information Technology",
+  "Data base Administration",
+  "Building Electrical Installation",
+  "Marketing & sales management",
+  "Pharmacy",
+  "Accounting & Finance",
+  "Management",
+]
+
+type RegistrationStatus = "none" | "pending" | "finance" | "paid" | "approved"
+
+export default function RegisterStudent() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null)
-  const [selectedSections, setSelectedSections] = useState<string[]>([])
-  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null)
+  const [departmentFilter, setDepartmentFilter] = useState("")
+  const [students, setStudents] = useState<Student[]>([])
+  const [status, setStatus] = useState<RegistrationStatus>("none")
+  const [message, setMessage] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null)
+  const [selectedYear, setSelectedYear] = useState<number | null>(null)
+  const [selectedSemester, setSelectedSemester] = useState<number | null>(null)
+  const [loading, setLoading] = useState(false)
 
+  // Simulate fetching students by department
+  const handleDepartmentFilter = (dept: string) => {
+    setDepartmentFilter(dept)
+    setSearchQuery("")
+    setSelectedStudent(null)
+    setLoading(true)
+    setTimeout(() => {
+      setStudents(dataStore.getStudents().filter((s) => s.program === dept))
+      setLoading(false)
+    }, 500)
+  }
+
+  // Search by student ID
   const handleSearch = () => {
-    const student = dataStore.getStudentByStudentId(searchQuery)
-    if (student) {
-      setSelectedStudent(student)
-      setMessage(null)
-    } else {
-      setSelectedStudent(null)
-      setMessage({ type: "error", text: "Student not found. Please check the Student ID." })
-    }
+    setDepartmentFilter("")
+    setLoading(true)
+    setTimeout(() => {
+      const student = dataStore.getStudentByStudentId(searchQuery)
+      setSelectedStudent(student || null)
+      setStudents([])
+      setLoading(false)
+      setStatus("none")
+      setMessage(
+        student ? null : { type: "error", text: "Student not found. Please check the Student ID." },
+      )
+    }, 500)
   }
 
-  const checkPrerequisites = (course: Course, studentId: string): { met: boolean; missing: string[] } => {
-    if (course.prerequisites.length === 0) {
-      return { met: true, missing: [] }
-    }
-
-    const studentRegistrations = dataStore.getRegistrationsByStudentId(studentId)
-    const completedCourseIds = studentRegistrations
-      .filter((r) => r.status === "enrolled" || r.status === "completed")
-      .map((r) => {
-        const section = dataStore.getSectionById(r.sectionId)
-        return section?.courseId
-      })
-      .filter(Boolean) as string[]
-
-    const missingPrereqs = course.prerequisites.filter((prereqId) => !completedCourseIds.includes(prereqId))
-
-    return {
-      met: missingPrereqs.length === 0,
-      missing: missingPrereqs,
-    }
+  // Registration workflow actions
+  const handlePending = () => {
+    setStatus("pending")
+    setMessage({ type: "info", text: "Registration pending. Notice sent to finance office." })
+  }
+  const handleFinance = () => {
+    setStatus("paid")
+    setMessage({ type: "success", text: "Payment confirmed by finance office." })
+  }
+  const handleApprove = () => {
+    setStatus("approved")
+    setMessage({ type: "success", text: "Registration approved for the semester." })
   }
 
-  const checkCapacity = (section: CourseSection): boolean => {
-    return section.enrolled < section.capacity
-  }
-
-  const isAlreadyEnrolled = (sectionId: string): boolean => {
-    if (!selectedStudent) return false
-    const registrations = dataStore.getRegistrationsByStudentId(selectedStudent.id)
-    return registrations.some((r) => r.sectionId === sectionId)
-  }
-
-  const hasScheduleConflict = (newSection: CourseSection): boolean => {
-    if (!selectedStudent) return false
-    const registrations = dataStore.getRegistrationsByStudentId(selectedStudent.id)
-
-    for (const reg of registrations) {
-      const section = dataStore.getSectionById(reg.sectionId)
-      if (section && section.schedule === newSection.schedule) {
-        return true
-      }
-    }
-    return false
-  }
-
-  const toggleSection = (sectionId: string) => {
-    setSelectedSections((prev) =>
-      prev.includes(sectionId) ? prev.filter((id) => id !== sectionId) : [...prev, sectionId],
-    )
-  }
-
-  const handleRegister = () => {
-    if (!selectedStudent || selectedSections.length === 0) {
-      setMessage({ type: "error", text: "Please select at least one course section." })
-      return
-    }
-
-    let hasErrors = false
-    const errors: string[] = []
-
-    for (const sectionId of selectedSections) {
-      const section = dataStore.getSectionById(sectionId)
-      if (!section) continue
-
-      const course = dataStore.getCourseById(section.courseId)
-      if (!course) continue
-
-      // Check prerequisites
-      const prereqCheck = checkPrerequisites(course, selectedStudent.id)
-      if (!prereqCheck.met) {
-        hasErrors = true
-        errors.push(`${course.courseCode}: Missing prerequisites`)
-        continue
-      }
-
-      // Check capacity
-      if (!checkCapacity(section)) {
-        hasErrors = true
-        errors.push(`${course.courseCode} Section ${section.sectionCode}: Section is full`)
-        continue
-      }
-
-      // Check if already enrolled
-      if (isAlreadyEnrolled(sectionId)) {
-        hasErrors = true
-        errors.push(`${course.courseCode}: Student already enrolled`)
-        continue
-      }
-
-      // Check schedule conflict
-      if (hasScheduleConflict(section)) {
-        hasErrors = true
-        errors.push(`${course.courseCode}: Schedule conflict`)
-        continue
-      }
-
-      // Register the student
-      const newRegistration: Registration = {
-        id: `reg-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-        studentId: selectedStudent.id,
-        sectionId: sectionId,
-        registrationDate: new Date().toISOString().split("T")[0],
-        status: "enrolled",
-      }
-
-      dataStore.addRegistration(newRegistration)
-      dataStore.updateSection(sectionId, { enrolled: section.enrolled + 1 })
-    }
-
-    if (hasErrors) {
-      setMessage({
-        type: "error",
-        text: `Some registrations failed: ${errors.join(", ")}`,
-      })
-    } else {
-      setMessage({
-        type: "success",
-        text: `Successfully registered ${selectedStudent.firstName} ${selectedStudent.lastName} for ${selectedSections.length} course(s).`,
-      })
-      setSelectedSections([])
-    }
-  }
-
-  const sections = dataStore.getSections()
-  const courses = dataStore.getCourses()
+  // UI for status timeline
+  const statusSteps: { label: string; value: RegistrationStatus }[] = [
+    { label: "Pending", value: "pending" },
+    { label: "Finance", value: "paid" },
+    { label: "Approved", value: "approved" },
+  ]
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Register Student for Courses</h2>
-        <p className="text-muted-foreground">Search for a student and enroll them in course sections</p>
+  <div className="space-y-10 max-w-4xl mx-auto px-4 md:px-0 md:ml-0">
+    <div>
+      <h2 className="text-2xl font-semibold text-foreground mb-2">Semester Registration (Existing Student)</h2>
+      <p className="text-muted-foreground">Search by Student ID or browse by department to begin registration.</p>
+    </div>
+
+    {/* Search and Department Filter */}
+    <Card className="shadow-xl border-2 border-border">
+      <CardHeader>
+        <CardTitle className="text-2xl">Find Student</CardTitle>
+        <CardDescription className="text-base">Search by Student ID or select a department to browse students.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col md:flex-row gap-4 mb-6">
+      <div className="flex-1 flex gap-2">
+        <Input
+          id="studentId"
+          placeholder="Enter Student ID (e.g., 2024-00001)"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+          className="h-12 text-lg"
+        />
+        <Button onClick={handleSearch} className="gap-2 h-12 px-6 text-lg" disabled={loading}>
+          <Search className="h-5 w-5" />
+          Search
+        </Button>
       </div>
-
-      {/* Student Search */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Find Student</CardTitle>
-          <CardDescription>Enter the student ID to begin registration</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex gap-2">
-            <div className="flex-1">
-              <Label htmlFor="studentId" className="sr-only">
-                Student ID
-              </Label>
-              <Input
-                id="studentId"
-                placeholder="Enter Student ID (e.g., 2024-00001)"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-              />
-            </div>
-            <Button onClick={handleSearch} className="gap-2">
-              <Search className="h-4 w-4" />
-              Search
-            </Button>
+      <div className="flex-1">
+        <Label htmlFor="department" className="block mb-1 text-base">Or select department</Label>
+        <select
+          id="department"
+          className="w-full h-12 rounded-md border px-3 text-lg bg-background"
+          value={departmentFilter}
+          onChange={e => handleDepartmentFilter(e.target.value)}
+        >
+          <option value="">-- Select Department --</option>
+          {DEPARTMENTS.map((dept) => (
+        <option key={dept} value={dept}>{dept}</option>
+          ))}
+        </select>
+      </div>
+        </div>
+        {loading && <div className="flex items-center gap-2 text-muted-foreground"><Loader2 className="animate-spin h-4 w-4" /> Loading...</div>}
+        {/* Student list by department */}
+        {students.length > 0 && (
+      <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {students.map((student) => (
+          <Card
+        key={student.id}
+        className="cursor-pointer hover:border-primary border-2 border-border"
+        onClick={() => {
+          setSelectedStudent(student)
+          setStatus("none")
+          setMessage(null)
+        }}
+          >
+        <CardContent className="py-5 flex items-center gap-4">
+          <User className="h-8 w-8 text-primary" />
+          <div>
+            <div className="font-semibold text-lg">{student.firstName} {student.lastName}</div>
+            <div className="text-sm text-muted-foreground">ID: {student.studentId}</div>
+            <div className="text-sm text-muted-foreground">{student.program}</div>
           </div>
-
-          {selectedStudent && (
-            <div className="mt-4 p-4 rounded-lg bg-muted">
-              <div className="flex items-start justify-between">
+        </CardContent>
+          </Card>
+        ))}
+      </div>
+        )}
+        {/* Student details after search/select */}
+        {selectedStudent && (
+          <div className="mt-8 flex justify-end">
+            <div className="p-8 rounded-xl border-2 border-border bg-[#23272f] w-full max-w-2xl relative">
+              <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="font-medium text-foreground">
+                  <p className="font-bold text-2xl text-foreground">
                     {selectedStudent.firstName} {selectedStudent.lastName}
                   </p>
-                  <p className="text-sm text-muted-foreground">ID: {selectedStudent.studentId}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedStudent.program} - Year {selectedStudent.yearLevel}
-                  </p>
+                  <p className="text-base text-muted-foreground">ID: {selectedStudent.studentId}</p>
+                  <p className="text-base text-muted-foreground">{selectedStudent.program} - Year {selectedStudent.yearLevel}</p>
                 </div>
-                <Badge variant="secondary">{selectedStudent.status}</Badge>
+                <Badge
+                  className={`text-base px-4 py-2 ${
+                    status === 'pending' ? 'bg-yellow-400 text-black' :
+                    status === 'paid' || status === 'approved' ? 'bg-green-500 text-white' :
+                    'bg-secondary text-secondary-foreground'
+                  }`}
+                >
+                  {status === 'pending' ? 'Pending' : status === 'paid' ? 'Finance Approved' : status === 'approved' ? 'Approved' : selectedStudent.status}
+                </Badge>
               </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Course Selection */}
-      {selectedStudent && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Available Course Sections</CardTitle>
-            <CardDescription>Select courses to register the student</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {sections.map((section) => {
-                const course = courses.find((c) => c.id === section.courseId)
-                if (!course) return null
-
-                const prereqCheck = checkPrerequisites(course, selectedStudent.id)
-                const hasCapacity = checkCapacity(section)
-                const alreadyEnrolled = isAlreadyEnrolled(section.id)
-                const scheduleConflict = hasScheduleConflict(section)
-                const canEnroll = prereqCheck.met && hasCapacity && !alreadyEnrolled && !scheduleConflict
-                const isSelected = selectedSections.includes(section.id)
-
-                return (
-                  <div
-                    key={section.id}
-                    className={`p-4 rounded-lg border-2 transition-colors ${
-                      isSelected
-                        ? "border-primary bg-primary/5"
-                        : canEnroll
-                          ? "border-border hover:border-muted-foreground cursor-pointer"
-                          : "border-border bg-muted/50 opacity-60"
-                    }`}
-                    onClick={() => canEnroll && toggleSection(section.id)}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-foreground">
-                            {course.courseCode} - {course.courseName}
-                          </h3>
-                          <Badge variant="outline" className="text-xs">
-                            Section {section.sectionCode}
-                          </Badge>
-                        </div>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                          <div className="flex items-center gap-1">
-                            <BookOpen className="h-3 w-3" />
-                            {course.credits} credits
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Users className="h-3 w-3" />
-                            {section.enrolled}/{section.capacity} enrolled
-                          </div>
-                          <div>{section.schedule}</div>
-                          <div>{section.room}</div>
-                          <div className="col-span-2">Instructor: {section.instructor}</div>
-                        </div>
-
-                        {/* Validation Messages */}
-                        <div className="mt-2 space-y-1">
-                          {!prereqCheck.met && (
-                            <div className="flex items-center gap-1 text-xs text-destructive">
-                              <AlertCircle className="h-3 w-3" />
-                              Missing prerequisites:{" "}
-                              {prereqCheck.missing
-                                .map((id) => {
-                                  const prereqCourse = courses.find((c) => c.id === id)
-                                  return prereqCourse?.courseCode
-                                })
-                                .join(", ")}
-                            </div>
-                          )}
-                          {!hasCapacity && (
-                            <div className="flex items-center gap-1 text-xs text-destructive">
-                              <AlertCircle className="h-3 w-3" />
-                              Section is full
-                            </div>
-                          )}
-                          {alreadyEnrolled && (
-                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                              <CheckCircle2 className="h-3 w-3" />
-                              Already enrolled
-                            </div>
-                          )}
-                          {scheduleConflict && (
-                            <div className="flex items-center gap-1 text-xs text-destructive">
-                              <AlertCircle className="h-3 w-3" />
-                              Schedule conflict
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {canEnroll && (
-                        <Button
-                          variant={isSelected ? "default" : "outline"}
-                          size="sm"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            toggleSection(section.id)
-                          }}
-                        >
-                          {isSelected ? "Selected" : "Select"}
-                        </Button>
-                      )}
+              {/* Confirmation message beside student box */}
+              {status === 'pending' && (
+                <div className="absolute top-4 right-4 flex items-center gap-2 bg-yellow-100 text-yellow-800 px-4 py-2 rounded shadow">
+                  <AlertCircle className="h-5 w-5" />
+                  Waiting for finance approval...
+                </div>
+              )}
+              {status === 'paid' && (
+                <div className="absolute top-4 right-4 flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded shadow">
+                  <CheckCircle2 className="h-5 w-5" />
+                  Payment confirmed by finance office.
+                </div>
+              )}
+              {status === 'approved' && (
+                <div className="absolute top-4 right-4 flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded shadow">
+                  <CheckCircle2 className="h-5 w-5" />
+                  Registration approved!
+                </div>
+              )}
+              {/* Previous Year/Semester */}
+              <div className="mb-4">
+                <Label className="block mb-1 text-base">Previous Registration</Label>
+                <div className="flex gap-6 text-lg">
+                  <span className="text-muted-foreground">Year: <span className="font-semibold">{selectedStudent.yearLevel}</span></span>
+                  <span className="text-muted-foreground">Semester: <span className="font-semibold">{selectedStudent.semester || 1}</span></span>
+                </div>
+              </div>
+              {/* Year and Semester selection */}
+              <div className="flex flex-wrap gap-8 mb-6">
+                <div>
+                  <Label className="block mb-2 text-base">Year</Label>
+                  <div className="flex gap-4">
+                    {[1,2,3,4].map((year) => (
+                      <label key={year} className="flex items-center gap-2 text-lg">
+                        <input
+                          type="checkbox"
+                          checked={selectedYear === year}
+                          onChange={() => setSelectedYear(year)}
+                          className="accent-primary w-5 h-5"
+                        />
+                        Year {year}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <Label className="block mb-2 text-base">Semester</Label>
+                  <div className="flex gap-4">
+                    {[1,2].map((sem) => (
+                      <label key={sem} className="flex items-center gap-2 text-lg">
+                        <input
+                          type="checkbox"
+                          checked={selectedSemester === sem}
+                          onChange={() => setSelectedSemester(sem)}
+                          className="accent-primary w-5 h-5"
+                        />
+                        Semester {sem}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {/* Registration status timeline */}
+              <div className="flex items-center gap-6 mt-4">
+                {statusSteps.map((step, idx) => (
+                  <div key={step.value} className="flex items-center gap-1">
+                    <div
+                      className={`rounded-full w-8 h-8 flex items-center justify-center text-base font-bold border-2 ${
+                        (status === step.value || statusSteps.findIndex(s => s.value === status) > idx)
+                          ? (step.value === 'pending' ? 'bg-yellow-400 text-black border-yellow-400' : 'bg-green-500 text-white border-green-500')
+                          : 'bg-muted text-muted-foreground border-border'
+                      }`}
+                    >
+                      {idx + 1}
                     </div>
+                    <span className="text-base">{step.label}</span>
+                    {idx < statusSteps.length - 1 && <span className="w-12 h-1 bg-border mx-1" />}
                   </div>
-                )
-              })}
-            </div>
-
-            {selectedSections.length > 0 && (
-              <div className="mt-6 pt-6 border-t border-border">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-medium text-foreground">{selectedSections.length} course(s) selected</p>
-                    <p className="text-sm text-muted-foreground">
-                      Total credits:{" "}
-                      {selectedSections.reduce((total, sectionId) => {
-                        const section = sections.find((s) => s.id === sectionId)
-                        const course = section ? courses.find((c) => c.id === section.courseId) : null
-                        return total + (course?.credits || 0)
-                      }, 0)}
-                    </p>
-                  </div>
-                  <Button onClick={handleRegister} size="lg" className="gap-2">
-                    <Plus className="h-4 w-4" />
-                    Register Student
-                  </Button>
-                </div>
+                ))}
               </div>
-            )}
-          </CardContent>
-        </Card>
-      )}
+              {/* Action buttons for workflow */}
+              <div className="flex gap-4 mt-8">
+                {status === "none" && (
+                  <Button onClick={handlePending} variant="default" className="text-lg px-8 py-3">Set Pending & Notify Finance</Button>
+                )}
+                {status === "pending" && (
+                  <Button onClick={handleFinance} variant="secondary" className="text-lg px-8 py-3">Mark as Paid by Finance</Button>
+                )}
+                {status === "paid" && (
+                  <Button onClick={handleApprove} variant="success" className="text-lg px-8 py-3">Approve Registration</Button>
+                )}
+                {status === "approved" && (
+                  <Badge variant="success" className="text-lg px-8 py-3">Registration Complete</Badge>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
 
-      {/* Messages */}
-      {message && (
-        <Alert variant={message.type === "error" ? "destructive" : "default"}>
-          {message.type === "success" ? <CheckCircle2 className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
-          <AlertDescription>{message.text}</AlertDescription>
-        </Alert>
-      )}
-    </div>
+    {/* Messages */}
+    {message && status !== 'approved' && (
+      <Alert variant={message.type === "error" ? "destructive" : message.type === 'info' ? 'warning' : "default"}>
+        {message.type === "success" ? <CheckCircle2 className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
+        <AlertDescription>{message.text}</AlertDescription>
+      </Alert>
+    )}
+    {status === 'approved' && (
+      <div className="fixed bottom-8 right-8 z-50">
+        <div className="bg-green-500 text-white px-8 py-4 rounded-lg text-xl font-semibold flex items-center gap-3 shadow-lg">
+          <CheckCircle2 className="h-6 w-6" />
+          Registration successfully completed!
+        </div>
+      </div>
+    )}
+      </div>
   )
 }

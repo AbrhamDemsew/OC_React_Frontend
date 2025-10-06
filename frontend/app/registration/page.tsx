@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { dataStore } from "@/lib/data-store"
-import { RegisterStudent } from "@/components/registration/register-student"
+import RegisterStudent from "@/components/registration/register-student"
 import { AddDropRequests } from "@/components/registration/add-drop-requests"
 import { PaymentVerification } from "@/components/registration/payment-verification"
 import { ScheduleViewer } from "@/components/registration/schedule-viewer"
