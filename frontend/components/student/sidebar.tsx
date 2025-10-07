@@ -15,7 +15,7 @@ const navItems = [
   { id: "history", label: "Academic History", icon: FileText, href: "/student/academic" },
   { id: "curriculum", label: "Curriculum", icon: BookOpen, href: "/student/curriculum" },
   { id: "audit", label: "Course Audit", icon: ClipboardList, href: "/student/course_audit" },
-  { id: "payment", label: "Check Payment", icon: FileEdit, href: "/student/registration" },
+  { id: "payment", label: "Check Payment", icon: FileEdit, href: "/student/check_payment" },
 ];
 
 // Only settings at the bottom, logout is separate
