@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: GraduationCap, href: "/student/dashboard" },
   { id: "profile", label: "Student Profile", icon: User, href: "/student/profile" },
-  { id: "history", label: "Academic History", icon: FileText, href: "/student/grades" },
+  { id: "history", label: "Academic History", icon: FileText, href: "/student/academic" },
   { id: "curriculum", label: "Curriculum", icon: BookOpen, href: "/student/courses" },
   { id: "audit", label: "Course Audit", icon: ClipboardList, href: "/student/transcript" },
   { id: "payment", label: "Check Payment", icon: FileEdit, href: "/student/registration" },
