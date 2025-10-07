@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { getCurrentUser, logout } from "@/lib/auth"
 import { StudentHeader } from "@/components/student/student-header"
 import { TranscriptView } from "@/components/student/transcript-view"
@@ -12,9 +12,10 @@ import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 
 export default function AcademicPage() {
-  const router = useRouter()
-  // Remove mounted flag
-  const [activeTab, setActiveTab] = useState("transcript")
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialTab = searchParams?.get("tab") || "transcript";
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   const TABS = [
     { key: "transcript", label: "Transcript" },
@@ -22,14 +23,24 @@ export default function AcademicPage() {
     { key: "grade", label: "Grade Report" },
     { key: "assessment", label: "Assessment Result" },
     { key: "attendance", label: "Attendance" },
-  ]
+  ];
 
   useEffect(() => {
-    const user = getCurrentUser()
+    const user = getCurrentUser();
     if (!user || user.role !== "student") {
-      router.push("/")
+      router.push("/");
     }
-  }, [router])
+  }, [router]);
+
+  // Update tab if URL param changes
+  useEffect(() => {
+    if (searchParams) {
+      const tabParam = searchParams.get("tab");
+      if (tabParam && tabParam !== activeTab) {
+        setActiveTab(tabParam);
+      }
+    }
+  }, [searchParams, activeTab]);
 
   const [firstName, lastName] = mockStudentProfile.name.split(" ");
   return (
@@ -78,7 +89,7 @@ export default function AcademicPage() {
         {activeTab === "attendance" && <AttendancePanel />}
       </main>
     </div>
-  )
+  );
 }
 
 function GPASummaryPanel() {

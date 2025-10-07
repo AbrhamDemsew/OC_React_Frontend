@@ -134,27 +134,29 @@ export default function StudentDashboard() {
               <span className="text-muted-foreground mb-4">Common tasks and resources</span>
               <div className="flex flex-col gap-3">
                 <Button asChild variant="outline" className="w-full justify-start bg-muted/10">
-                  <Link href="/student/transcript">
-                    <FileText className="mr-2 h-4 w-4" />
-                    View Transcript
+                  <Link href="/student/academic">
+                 <FileText className="mr-2 h-4 w-4" />
+                      View Transcript
                   </Link>
                 </Button>
                 <Button asChild variant="outline" className="w-full justify-start bg-muted/10">
-                  <Link href="/student/grades">
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Check Grade
-                  </Link>
+                 <Link href="/student/academic?tab=grade">
+                    <BookOpen className="mr-2 h-4 w-4" />
+                  Check Grades
+               </Link>
                 </Button>
                 <Button asChild variant="outline" className="w-full justify-start bg-muted/10">
-                  <Link href="/student/registration">
+                  <Link href="/student/check_payment">
                     <CreditCard className="mr-2 h-4 w-4" />
                     Check Payment status
                   </Link>
                 </Button>
-                <Button variant="outline" className="w-full justify-start bg-muted/10">
-                  <User className="mr-2 h-4 w-4" />
-                  Attendance
-                </Button>
+                <Button asChild variant="outline" className="w-full justify-start bg-transparent">
+                  <Link href="/student/academic?tab=attendance">
+                 <FileText className="mr-2 h-4 w-4" />
+                     Attendance
+               </Link>
+        </Button>
               </div>
             </CardContent>
           </Card>
