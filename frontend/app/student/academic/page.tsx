@@ -95,13 +95,215 @@ function GPASummaryPanel() {
   )
 }
 
+
 function GradeReportPanel() {
+  // Mock data for two semesters
+  const semesters = [
+    {
+      key: "2022-1",
+      label: "2022 First Semester",
+      courses: [
+        { code: "CS101", title: "Introduction to Programming", credits: 3, grade: "A", gradePoint: 4.0 },
+        { code: "MATH01", title: "Applied Mathematics I", credits: 4, grade: "B+", gradePoint: 3.5 },
+        { code: "ENG101", title: "Communication English", credits: 3, grade: "A-", gradePoint: 3.7 },
+      ],
+      summary: {
+        totalCredits: 10,
+        totalPoints: 37.1,
+        gpa: 3.71,
+        previousGPA: null,
+        cumulativeCredits: 10,
+        cumulativePoints: 37.1,
+        cumulativeGPA: 3.71,
+        status: "Promoted",
+      },
+    },
+    {
+      key: "2022-2",
+      label: "2022 Second Semester",
+      courses: [
+        { code: "CS102", title: "Fundamental of Programming", credits: 3, grade: "A+", gradePoint: 4.0 },
+        { code: "MATH02", title: "Applied Mathematics II", credits: 4, grade: "B", gradePoint: 3.0 },
+        { code: "ENG102", title: "English II", credits: 3, grade: "A", gradePoint: 4.0 },
+      ],
+      summary: {
+        totalCredits: 10,
+        totalPoints: 37.1,
+        gpa: 3.71,
+        previousGPA: 3.71,
+        previousCredits: 10,
+        previousPoints: 20,
+        cumulativeCredits: 25,
+        cumulativePoints: 37.1,
+        cumulativeGPA: 3.51,
+        status: "Promoted",
+      },
+    },
+    {
+      key: "2023-1",
+      label: "2023 First Semester",
+      courses: [
+        { code: "CS201", title: "Data Structures", credits: 3, grade: "A", gradePoint: 4.0 },
+        { code: "MATH201", title: "Linear Algebra", credits: 4, grade: "B", gradePoint: 3.0 },
+        { code: "ENG201", title: "Technical Writing", credits: 3, grade: "A-", gradePoint: 3.7 },
+      ],
+      summary: {
+        totalCredits: 10,
+        totalPoints: 37.1,
+        gpa: 3.71,
+        previousGPA: 3.51,
+        previousCredits: 25,
+        previousPoints: 37.1,
+        cumulativeCredits: 35,
+        cumulativePoints: 74.2,
+        cumulativeGPA: 3.65,
+        status: "Promoted",
+      },
+    },
+    {
+      key: "2023-2",
+      label: "2023 Second Semester",
+      courses: [
+        { code: "CS202", title: "Algorithms", credits: 3, grade: "A", gradePoint: 4.0 },
+        { code: "MATH202", title: "Probability & Statistics", credits: 4, grade: "B+", gradePoint: 3.5 },
+        { code: "ENG202", title: "Advanced English", credits: 3, grade: "A", gradePoint: 4.0 },
+      ],
+      summary: {
+        totalCredits: 10,
+        totalPoints: 37.1,
+        gpa: 3.71,
+        previousGPA: 3.65,
+        previousCredits: 35,
+        previousPoints: 74.2,
+        cumulativeCredits: 45,
+        cumulativePoints: 111.3,
+        cumulativeGPA: 3.71,
+        status: "Promoted",
+      },
+    },
+  ];
+
+  const [selectedSemester, setSelectedSemester] = useState("");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const handleSelect = (key) => {
+    setSelectedSemester(key);
+    setDropdownOpen(false);
+  };
+
+  const semester = semesters.find(s => s.key === selectedSemester);
+
   return (
-    <div className="max-w-xl mx-auto border rounded-xl p-8 mt-8 text-center">
-      <h2 className="text-2xl font-bold mb-4">Grade Report</h2>
-      <p className="text-muted-foreground">(Attach details or images for implementation)</p>
+    <div className="max-w-3xl mx-auto mt-8">
+      {/* Dropdown */}
+      <div className="mb-8">
+        <div className="relative">
+          <button
+            className="w-full text-left px-5 py-4 border rounded-lg bg-background text-lg font-medium flex items-center justify-between"
+            onClick={() => setDropdownOpen(v => !v)}
+          >
+            {selectedSemester ? semesters.find(s => s.key === selectedSemester)?.label : "Please Select ..."}
+            <span className="ml-2">{dropdownOpen ? "▲" : "▼"}</span>
+          </button>
+          {dropdownOpen && (
+            <div className="absolute left-0 right-0 mt-1 z-10 bg-background border rounded-lg shadow-lg">
+              {semesters.map(s => (
+                <button
+                  key={s.key}
+                  className="w-full text-left px-5 py-4 border-b last:border-b-0 text-lg font-medium hover:bg-muted"
+                  onClick={() => handleSelect(s.key)}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Table and summary */}
+      {semester && (
+        <div className="bg-background border rounded-xl p-6">
+          <h2 className="text-xl font-bold mb-4">Academic Year {semester.label.replace("Semester", "- Semester")}</h2>
+          <table className="w-full text-left mb-2">
+            <thead>
+              <tr className="border-b">
+                <th className="py-3 px-2">Course Code</th>
+                <th className="py-3 px-2">Course Title</th>
+                <th className="py-3 px-2">Credits</th>
+                <th className="py-3 px-2">Grade</th>
+                <th className="py-3 px-2">Grade Point</th>
+              </tr>
+            </thead>
+            <tbody>
+              {semester.courses.map(course => (
+                <tr key={course.code} className="border-b">
+                  <td className="py-3 px-2">{course.code}</td>
+                  <td className="py-3 px-2">{course.title}</td>
+                  <td className="py-3 px-2">{course.credits}</td>
+                  <td className="py-3 px-2">{course.grade}</td>
+                  <td className="py-3 px-2">{course.gradePoint}</td>
+                </tr>
+              ))}
+              <tr className="bg-muted font-semibold">
+                <td colSpan={2} className="py-3 px-2">Total</td>
+                <td className="py-3 px-2">{semester.summary.totalCredits}</td>
+                <td></td>
+                <td className="py-3 px-2">{semester.summary.totalPoints}</td>
+              </tr>
+            </tbody>
+          </table>
+          {/* Summary Section */}
+          <div className="mt-20">
+            <h3 className="text-lg font-bold mb-4">Semester Performance Summary</h3>
+            <table className="w-full text-left mb-2">
+              <thead>
+                <tr>
+                  <th className="font-semibold py-2 px-2">Semester Status</th>
+                  <th className="font-semibold py-2 px-2">Credit Hour</th>
+                  <th className="font-semibold py-2 px-2">Grade Points</th>
+                  <th className="font-semibold py-2 px-2">Grade Points Average</th>
+                </tr>
+              </thead>
+              <tbody>
+                {semester.summary.previousGPA === null ? (
+                  <tr>
+                    <td className="py-2 px-2 text-muted-foreground">There is No previous GPA!</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                ) : (
+                  <tr className="text-muted-foreground">
+                    <td className="py-2 px-2">Previous Semester Total</td>
+                    <td className="py-2 px-2">{semester.summary.previousCredits}</td>
+                    <td className="py-2 px-2">{semester.summary.previousPoints}</td>
+                    <td className="py-2 px-2">{semester.summary.previousGPA}</td>
+                  </tr>
+                )}
+                <tr>
+                  <td className="py-2 px-2 font-semibold">Semester Total</td>
+                  <td className="py-2 px-2">{semester.summary.totalCredits}</td>
+                  <td className="py-2 px-2">{semester.summary.totalPoints}</td>
+                  <td className="py-2 px-2">{semester.summary.gpa}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-2 font-semibold">Cumulative Average</td>
+                  <td className="py-2 px-2">{semester.summary.cumulativeCredits}</td>
+                  <td className="py-2 px-2">{semester.summary.cumulativePoints}</td>
+                  <td className="py-2 px-2">{semester.summary.cumulativeGPA}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div className="w-full font-semibold flex">
+              <div className="bg-muted px-4 py-2 w-1/2">Academic Status</div>
+              <div className="bg-green-600 px-4 py-2 w-1/2 text-white font-bold">{semester.summary.status}</div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
-  )
+  );
 }
 
 function AssessmentResultPanel() {
