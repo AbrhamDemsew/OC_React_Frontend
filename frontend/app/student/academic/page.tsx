@@ -306,13 +306,154 @@ function GradeReportPanel() {
   );
 }
 
+
 function AssessmentResultPanel() {
+  // Mock course and assessment data
+  const courses = [
+    {
+      code: "PHYS1101",
+      title: "General Physics",
+      instructor: "TBA",
+      assessments: [
+        { name: "Class Activity and Attendance", type: "continuous", max: 15, result: 15 },
+        { name: "Test", type: "continuous", max: 20, result: 15 },
+        { name: "Assignment", type: "continuous", max: 15, result: 15 },
+        { name: "Final", type: "final", max: 50, result: 26 },
+      ],
+      total: 100,
+      resultTotal: 71,
+      grade: "B",
+    },
+    {
+      code: "CHEM1101",
+      title: "General Chemistry",
+      instructor: "TBA",
+      assessments: [
+        { name: "Class Activity and Attendance", type: "continuous", max: 15, result: 13 },
+        { name: "Test", type: "continuous", max: 20, result: 16 },
+        { name: "Assignment", type: "continuous", max: 15, result: 14 },
+        { name: "Final", type: "final", max: 50, result: 30 },
+      ],
+      total: 100,
+      resultTotal: 73,
+      grade: "B+",
+    },
+    {
+      code: "MATH1101",
+      title: "Applied Mathematics I",
+      instructor: "TBA",
+      assessments: [
+        { name: "Class Activity and Attendance", type: "continuous", max: 15, result: 14 },
+        { name: "Test", type: "continuous", max: 20, result: 18 },
+        { name: "Assignment", type: "continuous", max: 15, result: 13 },
+        { name: "Final", type: "final", max: 50, result: 32 },
+      ],
+      total: 100,
+      resultTotal: 77,
+      grade: "A-",
+    },
+    {
+      code: "CSE1104",
+      title: "Fundamentals of Programming",
+      instructor: "TBA",
+      assessments: [
+        { name: "Class Activity and Attendance", type: "continuous", max: 15, result: 12 },
+        { name: "Test", type: "continuous", max: 20, result: 17 },
+        { name: "Assignment", type: "continuous", max: 15, result: 13 },
+        { name: "Final", type: "final", max: 50, result: 35 },
+      ],
+      total: 100,
+      resultTotal: 77,
+      grade: "A-",
+    },
+    {
+      code: "ENLA1001",
+      title: "Communicative English",
+      instructor: "TBA",
+      assessments: [
+        { name: "Class Activity and Attendance", type: "continuous", max: 15, result: 14 },
+        { name: "Test", type: "continuous", max: 20, result: 19 },
+        { name: "Assignment", type: "continuous", max: 15, result: 15 },
+        { name: "Final", type: "final", max: 50, result: 40 },
+      ],
+      total: 100,
+      resultTotal: 88,
+      grade: "A",
+    },
+  ];
+
+  const [selectedCourse, setSelectedCourse] = useState("");
+  const course = courses.find(c => c.code === selectedCourse);
+
   return (
-    <div className="max-w-xl mx-auto border rounded-xl p-8 mt-8 text-center">
-      <h2 className="text-2xl font-bold mb-4">Assessment Result</h2>
-      <p className="text-muted-foreground">(Attach details or images for implementation)</p>
+    <div className="max-w-3xl mx-auto mt-8">
+      <div className="border rounded-xl p-6 bg-background">
+        <div className="mb-6">
+          <span className="font-semibold text-primary">* Choose Course to view assessment result for that course</span>
+        </div>
+        <div className="mb-6">
+          <select
+            className="w-full px-5 py-4 border rounded-lg bg-background text-lg font-medium"
+            value={selectedCourse}
+            onChange={e => setSelectedCourse(e.target.value)}
+          >
+            <option value="">Please Select...</option>
+            {courses.map(c => (
+              <option key={c.code} value={c.code}>
+                {c.title} ({c.code})
+              </option>
+            ))}
+          </select>
+        </div>
+        {!selectedCourse && <div className="text-muted-foreground">Select Course Enrollment</div>}
+        {course && (
+          <div className="border rounded-lg p-4 bg-muted/30">
+            <div className="mb-4">
+              <div className="font-semibold">Course Title: <span className="font-normal">{course.title}</span></div>
+              <div className="font-semibold">Course Code: <span className="font-normal">{course.code}</span></div>
+              <div className="font-semibold">Instructor: <span className="font-normal">{course.instructor}</span></div>
+            </div>
+            <table className="w-full text-left mb-2">
+              <thead>
+                <tr className="border-b">
+                  <th className="py-2 px-2">Assessment Name</th>
+                  <th className="py-2 px-2">Assessment Type</th>
+                  <th className="py-2 px-2">Maximum Mark</th>
+                  <th className="py-2 px-2">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {course.assessments.map((a, idx) => (
+                  <tr key={a.name} className="border-b">
+                    <td className="py-2 px-2">{a.name}</td>
+                    <td className="py-2 px-2">{a.type}</td>
+                    <td className="py-2 px-2">{a.max}</td>
+                    <td className="py-2 px-2">{a.result}</td>
+                  </tr>
+                ))}
+                <tr className="font-semibold">
+                  <td className="py-2 px-2">Totals</td>
+                  <td></td>
+                  <td className="py-2 px-2">{course.total}</td>
+                  <td className="py-2 px-2">{course.resultTotal}/100</td>
+                </tr>
+              </tbody>
+            </table>
+            <div className="flex items-center gap-4 mt-2">
+              <span className="font-semibold">Grade</span>
+              <span className="px-4 py-2 rounded font-bold"
+                style={{
+                  background: 'var(--primary-color, #16b3ac)',
+                  color: 'white',
+                  boxShadow: '0 0 0 1px var(--primary-color, #16b3ac)',
+                }}
+              >{course.grade}</span>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
-  )
+  );
 }
 
 function AttendancePanel() {
