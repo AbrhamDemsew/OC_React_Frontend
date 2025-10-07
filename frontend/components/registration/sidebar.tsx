@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 
 type SidebarProps = {
   activeTab: string
@@ -77,8 +78,8 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayme
           <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
             {!isCollapsed && (
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sidebar-primary">
-                  <GraduationCap className="h-5 w-5 text-sidebar-primary-foreground" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sidebar-primary">
+                  <Image src="/OIP.webp" alt="Oromia collage Logo" width={48} height={48} />
                 </div>
                 <div>
                   <h1 className="text-sm font-semibold text-sidebar-foreground">Registration Office</h1>

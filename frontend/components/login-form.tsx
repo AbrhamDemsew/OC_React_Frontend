@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { authenticateUser, setCurrentUser } from "@/lib/auth"
 import { GraduationCap, Loader2 } from "lucide-react"
+import Image from "next/image";
 
 export function LoginForm() {
   const router = useRouter()
@@ -72,8 +73,8 @@ export function LoginForm() {
     <Card className="shadow-xl">
       <CardHeader className="space-y-1">
         <div className="flex items-center justify-center mb-4">
-          <div className="bg-primary text-primary-foreground p-3 rounded-full">
-            <GraduationCap className="h-8 w-8" />
+          <div className="bg-black text-primary-foreground p-3 rounded-full">
+            <Image src="/OIP.webp" alt="Oromia collage Logo" width={100} height={100} />
           </div>
         </div>
         <CardTitle className="text-2xl text-center">Sign In</CardTitle>
