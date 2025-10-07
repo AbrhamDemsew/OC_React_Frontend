@@ -48,7 +48,12 @@ export default function CourseAuditPage() {
               <Badge variant="default">2nd Year</Badge>
               <Badge variant="secondary">2nd Semester</Badge>
             </div>
-            <HeaderActions />
+            <HeaderActions
+              imagePreview={mockStudentProfile.profileImage}
+              profile={mockStudentProfile}
+              firstName={mockStudentProfile.name.split(" ")[0]}
+              lastName={mockStudentProfile.name.split(" ")[1]}
+            />
           </div>
         </div>
         <p className="text-muted-foreground mb-8">Review your course completion status for 2nd year, 2nd semester.</p>

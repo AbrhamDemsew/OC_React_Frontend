@@ -109,7 +109,12 @@ export default function CurriculumPage() {
       <main className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-3xl font-bold">Curriculum Courses</h1>
-          <HeaderActions />
+          <HeaderActions
+            imagePreview={mockStudentProfile.profileImage}
+            profile={mockStudentProfile}
+            firstName={mockStudentProfile.name.split(" ")[0]}
+            lastName={mockStudentProfile.name.split(" ")[1]}
+          />
         </div>
         <p className="text-muted-foreground mb-8">Below is the curriculum for all 4 years (8 semesters). Each semester contains 5 courses.</p>
         <div className="space-y-10">

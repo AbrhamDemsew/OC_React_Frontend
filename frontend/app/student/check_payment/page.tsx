@@ -59,7 +59,12 @@ export default function CheckPaymentPage() {
       <main className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-3xl font-bold">Check Payment</h1>
-          <HeaderActions />
+          <HeaderActions
+            imagePreview={require('@/lib/mock-data').mockStudentProfile.profileImage}
+            profile={require('@/lib/mock-data').mockStudentProfile}
+            firstName={require('@/lib/mock-data').mockStudentProfile.name.split(" ")[0]}
+            lastName={require('@/lib/mock-data').mockStudentProfile.name.split(" ")[1]}
+          />
         </div>
         <p className="text-muted-foreground mb-8">View your monthly payment status, payment history, and notifications.</p>
 
