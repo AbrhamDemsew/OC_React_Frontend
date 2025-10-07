@@ -25,6 +25,12 @@ export function HeaderActions({ imagePreview, profile, firstName, lastName }) {
 
   if (!mounted) return null
 
+  // Provide safe fallback for profile and its properties
+  const safeProfile = profile || {};
+  const safeName = safeProfile.name || "User";
+  const safeDepartment = safeProfile.department || "";
+  const safeYear = safeProfile.yearOfStudy || "";
+
   return (
     <div className="flex items-center gap-4">
       <ThemeToggle />
@@ -40,12 +46,12 @@ export function HeaderActions({ imagePreview, profile, firstName, lastName }) {
           <div className="absolute right-0 mt-2 w-64 bg-background border rounded-xl shadow-lg z-50 p-4 flex flex-col gap-3 animate-fade-in">
             <div className="flex flex-col items-center text-center mb-2">
               <Avatar className="h-14 w-14 mb-2">
-                <AvatarImage src={mounted ? imagePreview : undefined} alt={profile.name} />
+                <AvatarImage src={mounted ? imagePreview : undefined} alt={safeName} />
                 <AvatarFallback>{firstName?.[0]}{lastName?.[0]}</AvatarFallback>
               </Avatar>
               <span className="font-semibold text-lg">{firstName} {lastName}</span>
-              <span className="text-muted-foreground text-sm">{profile.department}</span>
-              <span className="text-muted-foreground text-sm">Year {profile.yearOfStudy}</span>
+              <span className="text-muted-foreground text-sm">{safeDepartment}</span>
+              <span className="text-muted-foreground text-sm">{safeYear ? `Year ${safeYear}` : ""}</span>
             </div>
             <button
               className="flex items-center gap-2 w-full px-3 py-2 rounded-md hover:bg-muted transition text-foreground text-base"
