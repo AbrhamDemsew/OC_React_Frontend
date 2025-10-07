@@ -25,8 +25,18 @@ export default function StudentSettingsPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [success, setSuccess] = useState(false);
 
-  function handleSave(e: React.FormEvent) {
-    e.preventDefault();
+  function handleSave(e?: React.FormEvent) {
+    if (e) e.preventDefault();
+    // Apply theme change
+    if (theme === "light") {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
+    } else if (theme === "dark") {
+      document.documentElement.classList.remove("light");
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("light", "dark");
+    }
     setSuccess(true);
     setTimeout(() => setSuccess(false), 2000);
   }
@@ -57,12 +67,7 @@ export default function StudentSettingsPage() {
             <option value="dark">Dark</option>
           </select>
         </div>
-        <div className="mb-4">
-          <div className="font-semibold">Language</div>
-          <select value={language} onChange={e => setLanguage(e.target.value)} className="bg-background border rounded px-3 py-2 w-full">
-            {LANGUAGES.map(l => <option key={l}>{l}</option>)}
-          </select>
-        </div>
+       
         <div>
           <div className="font-semibold">Timezone</div>
           <select value={timezone} onChange={e => setTimezone(e.target.value)} className="bg-background border rounded px-3 py-2 w-full">
@@ -71,7 +76,7 @@ export default function StudentSettingsPage() {
         </div>
       </section>
 
-      {/* Notifications */}
+      {/* Notifications
       <section className="mb-8 rounded-xl border border-border bg-card p-6">
         <h3 className="text-xl font-bold flex items-center gap-2 mb-1">
           <span role="img" aria-label="bell">🔔</span> Notifications
@@ -106,7 +111,7 @@ export default function StudentSettingsPage() {
             {NOTIF_FREQ.map(f => <option key={f}>{f}</option>)}
           </select>
         </div>
-      </section>
+      </section> */}
 
   {/* Security */}
   <section className="rounded-xl border border-border bg-card p-6 mb-8">
@@ -139,7 +144,7 @@ export default function StudentSettingsPage() {
         </form>
       </section>
       <div className="flex justify-end mt-8">
-        <Button type="button" className="w-full md:w-auto">Save Changes</Button>
+        <Button type="button" className="w-full md:w-auto" onClick={() => handleSave()}>Save Changes</Button>
       </div>
     </div>
   );
