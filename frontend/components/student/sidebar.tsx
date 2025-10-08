@@ -51,7 +51,7 @@ export function Sidebar({ isOpen = false, onClose }: { isOpen?: boolean; onClose
           >
             <div className="flex items-center h-16 px-4 border-b justify-between">
                 <div className="flex items-center gap-2 w-full">
-                <Image src="/OIP.webp" alt="Oromia collage Logo" width={48} height={48} />
+                <Image  src="/OIP.webp" alt="Oromia collage Logo" width={50} height={50} className="rounded-full object-cover" />
                 <span className="font-bold text-lg text-sidebar-foreground w-full text-center block mx-auto">
                   Student Portal
                 </span>
@@ -133,7 +133,7 @@ export function Sidebar({ isOpen = false, onClose }: { isOpen?: boolean; onClose
       >
         <div className="flex items-center h-16 px-4 border-b justify-between">
           <div className="flex items-center gap-2 w-full rounded">
-            <Image src="/OIP.webp" alt="Oromia collage Logo" width={48} height={48} />
+            <Image src="/OIP.webp" alt="Oromia collage Logo" width={50} height={50} className="rounded-full object-cover" />
             <span className="font-bold text-lg text-sidebar-foreground w-full text-center block mx-auto">
               Student Portal
             </span>

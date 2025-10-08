@@ -78,8 +78,14 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayme
           <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
             {!isCollapsed && (
               <div className="flex items-center gap-2">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sidebar-primary">
-                  <Image src="/OIP.webp" alt="Oromia collage Logo" width={48} height={48} />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sidebar-primary overflow-hidden">
+                  <Image
+                    src="/OIP.webp"
+                    alt="Oromia collage Logo"
+                    width={50}
+                    height={50}
+                    className="rounded-full object-cover"
+                  />
                 </div>
                 <div>
                   <h1 className="text-sm font-semibold text-sidebar-foreground">Registration Office</h1>

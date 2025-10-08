@@ -76,8 +76,16 @@ export function LoginForm() {
     <Card className="shadow-xl">
       <CardHeader className="space-y-1">
         <div className="flex items-center justify-center mb-4">
-          <div className="bg-black text-primary-foreground p-3 rounded-full">
-            <Image src="/OIP.webp" alt="Oromia collage Logo" width={100} height={100} />
+          <div className="bg-black p-1 rounded-full w-24 h-24 flex items-center justify-center">
+            <div className="relative w-full h-full rounded-full overflow-hidden">
+              <Image
+                src="/OIP.webp"
+                alt="Oromia collage Logo"
+                fill
+                sizes="200px"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
         <CardTitle className="text-2xl text-center">Sign In</CardTitle>

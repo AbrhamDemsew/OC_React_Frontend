@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils"
 import { logout } from "@/lib/auth"
 import { Button } from "@/components/ui/button"
 import { DashboardHeader } from "@/components/finance/dashboard-header";
+import Image from "next/image";
 
 const navigation = [
   { name: "Overview", href: "/finance/dashboard", icon: LayoutDashboard },
@@ -56,8 +57,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-sidebar-border p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded bg-sidebar-primary">
-              <DollarSign className="h-6 w-6 text-sidebar-primary-foreground" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full overflow-hidden bg-sidebar-primary">
+              <Image
+              src="/OIP.webp"
+              alt="Oromia college Logo"
+              width={40}
+              height={40}
+              className="rounded-full object-cover"
+              />
             </div>
             <h1 className="text-lg font-semibold">Finance Office</h1>
           </div>
