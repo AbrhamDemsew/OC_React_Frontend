@@ -51,23 +51,32 @@ export default function AcademicPage() {
           <ArrowLeft className="h-5 w-5 text-foreground" />
         </Link>
 
-        {/* Title removed from header container; desktop title is rendered inside <main> to avoid overlap */}
+        {/* Header row: desktop title on the left and header actions on the right */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="hidden lg:block text-3xl font-bold">Academic History</h1>
+          </div>
 
-        {/* Header actions: absolute top-right on mobile, static in flow on md+; wrapper reduces padding on mobile */}
-        <div className="absolute top-2 right-3 z-50 md:static md:float-right header-actions-compact">
-          <div className="p-0 md:p-0">
-            <HeaderActions
-              imagePreview={mockStudentProfile.profileImage}
-              profile={mockStudentProfile}
-              firstName={firstName}
-              lastName={lastName}
-            />
+          {/* Header actions: absolute top-right on mobile, static in flow on md+; wrapper reduces padding on mobile */}
+          <div className="absolute top-2 right-3 z-50 md:static md:float-right header-actions-compact">
+            <div className="p-0 md:p-0">
+              <HeaderActions
+                imagePreview={mockStudentProfile.profileImage}
+                profile={mockStudentProfile}
+                firstName={firstName}
+                lastName={lastName}
+              />
+            </div>
           </div>
         </div>
         <div className="clear-both" />
       </div>
       <main className="container mx-auto px-4 py-8 max-w-7xl">
-       
+
+        {/* Desktop header title (top-left) */}
+        {/* <div className="hidden lg:block mb-4">
+          <h1 className="text-2xl font-semibold">Academic History</h1>
+        </div> */}
 
         {/* Academic History Banner */}
         <div className="w-full bg-[#16b3ac] flex items-center py-2 px-4 md:px-6 mb-8 rounded-md">

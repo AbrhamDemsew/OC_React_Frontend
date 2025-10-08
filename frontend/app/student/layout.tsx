@@ -18,14 +18,16 @@ export default function StudentLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <ThemeProvider defaultTheme="dark" storageKey="student-portal-theme">
-          {/* Mobile menu button */}
-          <button
-            className="fixed top-4 left-4 z-50 p-2 rounded-md bg-background border shadow-lg lg:hidden"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open sidebar menu"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
+          {/* Mobile menu button (hidden while sidebar overlay is open) */}
+          {!sidebarOpen && (
+            <button
+              className="fixed top-4 left-4 z-50 p-2 rounded-md bg-background border shadow-lg lg:hidden"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open sidebar menu"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
+          )}
           <div className="min-h-screen flex flex-col lg:flex-row">
             {/* Sidebar (component handles both desktop and mobile rendering) */}
             <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
