@@ -1,13 +1,14 @@
 "use client"
 import { useState, useRef, useEffect } from "react"
+import type { StudentProfile } from '@/lib/mock-data'
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { User } from "lucide-react"
 
-export function HeaderActions({ imagePreview, profile, firstName, lastName }) {
+export function HeaderActions({ imagePreview, profile, firstName, lastName }: { imagePreview?: string; profile?: StudentProfile; firstName?: string; lastName?: string }) {
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     setMounted(true)
@@ -15,7 +16,8 @@ export function HeaderActions({ imagePreview, profile, firstName, lastName }) {
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
+      const target = e.target as Node | null
+      if (ref.current && target && !ref.current.contains(target)) {
         setOpen(false)
       }
     }
@@ -26,7 +28,7 @@ export function HeaderActions({ imagePreview, profile, firstName, lastName }) {
   if (!mounted) return null
 
   // Provide safe fallback for profile and its properties
-  const safeProfile = profile || {};
+  const safeProfile = (profile || {}) as Partial<StudentProfile>;
   const safeName = safeProfile.name || "User";
   const safeDepartment = safeProfile.department || "";
   const safeYear = safeProfile.yearOfStudy || "";

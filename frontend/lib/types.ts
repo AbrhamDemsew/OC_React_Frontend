@@ -10,7 +10,9 @@ export interface Student {
   address?: string
   photoUrl?: string
   program: string
+  department?: string
   yearLevel: number
+  semester?: number
   status: "active" | "inactive" | "graduated"
   enrollmentDate: string
 }

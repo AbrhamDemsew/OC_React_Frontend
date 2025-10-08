@@ -29,7 +29,8 @@ export default function StudentLayout({
           <div className="min-h-screen flex flex-col lg:flex-row">
             {/* Sidebar (component handles both desktop and mobile rendering) */}
             <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-            <main className="flex-1 w-full min-h-screen overflow-y-auto">
+            {/* When sidebar is fixed on lg and up, add left padding to main so content is visible */}
+            <main className="flex-1 w-full min-h-screen overflow-y-auto lg:pl-[260px]">
               {children}
             </main>
           </div>

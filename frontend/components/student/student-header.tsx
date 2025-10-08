@@ -54,10 +54,11 @@ export function StudentHeader({ profile, onLogout }: StudentHeaderProps) {
           {/* Custom dropdown without Radix UI */}
           {(() => {
             const [open, setOpen] = React.useState(false);
-            const dropdownRef = React.useRef(null);
+            const dropdownRef = React.useRef<HTMLDivElement | null>(null);
             React.useEffect(() => {
-              function handleClickOutside(e) {
-                if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+              function handleClickOutside(e: MouseEvent) {
+                const target = e.target as Node | null
+                if (dropdownRef.current && target && !dropdownRef.current.contains(target)) {
                   setOpen(false);
                 }
               }

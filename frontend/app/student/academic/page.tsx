@@ -45,28 +45,43 @@ export default function AcademicPage() {
   const [firstName, lastName] = mockStudentProfile.name.split(" ");
   return (
     <div className="min-h-screen bg-background">
-      <div className="flex items-center justify-between px-4 pt-6 max-w-7xl mx-auto">
-        <h1 className="text-3xl font-bold text-balance">Academic History</h1>
-        <HeaderActions
-          imagePreview={mockStudentProfile.profileImage}
-          profile={mockStudentProfile}
-          firstName={firstName}
-          lastName={lastName}
-        />
+      <div className="relative px-4 pt-6 max-w-7xl mx-auto">
+        {/* Mobile back button (left-top) */}
+        <Link href="/student" aria-label="Back to student dashboard" className="absolute left-3 top-3 md:hidden rounded-md p-2 hover:bg-muted/50">
+          <ArrowLeft className="h-5 w-5 text-foreground" />
+        </Link>
+
+        {/* Title removed from header container; desktop title is rendered inside <main> to avoid overlap */}
+
+        {/* Header actions: absolute top-right on mobile, static in flow on md+; wrapper reduces padding on mobile */}
+        <div className="absolute top-2 right-3 z-50 md:static md:float-right header-actions-compact">
+          <div className="p-0 md:p-0">
+            <HeaderActions
+              imagePreview={mockStudentProfile.profileImage}
+              profile={mockStudentProfile}
+              firstName={firstName}
+              lastName={lastName}
+            />
+          </div>
+        </div>
+        <div className="clear-both" />
       </div>
       <main className="container mx-auto px-4 py-8 max-w-7xl">
+       
+
         {/* Academic History Banner */}
-        <div className="w-full bg-[#16b3ac] flex items-center py-2 px-6 mb-8">
+        <div className="w-full bg-[#16b3ac] flex items-center py-2 px-4 md:px-6 mb-8 rounded-md">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           <span className="text-white font-semibold text-lg">Academic History</span>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex justify-center gap-4 mb-8 border-b border-muted pb-2">
+        <div className="mb-8 border-b border-muted pb-2">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar px-2 md:px-0 snap-x snap-mandatory md:justify-center">
           {TABS.map(tab => (
             <button
               key={tab.key}
-              className={`text-base font-medium px-3 py-1 rounded-lg transition-all
+              className={`text-sm md:text-base font-medium px-3 py-1 rounded-lg transition-all whitespace-nowrap min-w-max snap-start
                 ${activeTab === tab.key
                   ? "bg-transparent border border-primary text-primary dark:border-white dark:text-white"
                   : "text-muted-foreground hover:text-primary dark:text-white/80 dark:hover:text-white"}
@@ -77,6 +92,7 @@ export default function AcademicPage() {
               {tab.label}
             </button>
           ))}
+          </div>
         </div>
 
         {/* Tab Content */}
@@ -94,7 +110,7 @@ export default function AcademicPage() {
 
 function GPASummaryPanel() {
   return (
-    <div className="max-w-xl mx-auto border rounded-xl p-8 mt-8">
+  <div className="max-w-xl mx-auto border rounded-xl p-6 mt-8">
       <h2 className="text-2xl font-bold text-center mb-4">Grade Point Average (GPA) Summary</h2>
       <hr className="mb-6" />
       <div className="space-y-4 text-lg">
@@ -197,7 +213,7 @@ function GradeReportPanel() {
   const [selectedSemester, setSelectedSemester] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const handleSelect = (key) => {
+  const handleSelect = (key: string) => {
     setSelectedSemester(key);
     setDropdownOpen(false);
   };
@@ -234,36 +250,56 @@ function GradeReportPanel() {
 
       {/* Table and summary */}
       {semester && (
-        <div className="bg-background border rounded-xl p-6">
+        <div className="bg-background border rounded-xl p-4">
           <h2 className="text-xl font-bold mb-4">Academic Year {semester.label.replace("Semester", "- Semester")}</h2>
-          <table className="w-full text-left mb-2">
-            <thead>
-              <tr className="border-b">
-                <th className="py-3 px-2">Course Code</th>
-                <th className="py-3 px-2">Course Title</th>
-                <th className="py-3 px-2">Credits</th>
-                <th className="py-3 px-2">Grade</th>
-                <th className="py-3 px-2">Grade Point</th>
-              </tr>
-            </thead>
-            <tbody>
-              {semester.courses.map(course => (
-                <tr key={course.code} className="border-b">
-                  <td className="py-3 px-2">{course.code}</td>
-                  <td className="py-3 px-2">{course.title}</td>
-                  <td className="py-3 px-2">{course.credits}</td>
-                  <td className="py-3 px-2">{course.grade}</td>
-                  <td className="py-3 px-2">{course.gradePoint}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left min-w-[640px] mb-2">
+              <thead>
+                <tr className="border-b">
+                  <th className="py-3 px-2">Course Code</th>
+                  <th className="py-3 px-2">Course Title</th>
+                  <th className="py-3 px-2">Credits</th>
+                  <th className="py-3 px-2">Grade</th>
+                  <th className="py-3 px-2">Grade Point</th>
                 </tr>
-              ))}
-              <tr className="bg-muted font-semibold">
-                <td colSpan={2} className="py-3 px-2">Total</td>
-                <td className="py-3 px-2">{semester.summary.totalCredits}</td>
-                <td></td>
-                <td className="py-3 px-2">{semester.summary.totalPoints}</td>
-              </tr>
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {semester.courses.map(course => (
+                  <tr key={course.code} className="border-b">
+                    <td className="py-3 px-2">{course.code}</td>
+                    <td className="py-3 px-2">{course.title}</td>
+                    <td className="py-3 px-2">{course.credits}</td>
+                    <td className="py-3 px-2">{course.grade}</td>
+                    <td className="py-3 px-2">{course.gradePoint}</td>
+                  </tr>
+                ))}
+                <tr className="bg-muted font-semibold">
+                  <td colSpan={2} className="py-3 px-2">Total</td>
+                  <td className="py-3 px-2">{semester.summary.totalCredits}</td>
+                  <td></td>
+                  <td className="py-3 px-2">{semester.summary.totalPoints}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile-friendly card list fallback */}
+          <div className="md:hidden space-y-3">
+            {semester.courses.map(course => (
+              <div key={course.code} className="border rounded-lg p-3 bg-background">
+                <div className="flex justify-between items-start">
+                  <div className="font-semibold">{course.code}</div>
+                  <div className="text-sm">Credits: {course.credits}</div>
+                </div>
+                <div className="text-sm text-muted-foreground">{course.title}</div>
+                <div className="mt-2 flex gap-3">
+                  <div className="font-semibold">Grade: <span className="font-normal">{course.grade}</span></div>
+                  <div className="font-semibold">GP: <span className="font-normal">{course.gradePoint}</span></div>
+                </div>
+              </div>
+            ))}
+            <div className="font-semibold">Total Credits: {semester.summary.totalCredits} — Points: {semester.summary.totalPoints}</div>
+          </div>
           {/* Summary Section */}
           <div className="mt-20">
             <h3 className="text-lg font-bold mb-4">Semester Performance Summary</h3>
@@ -404,7 +440,7 @@ function AssessmentResultPanel() {
         </div>
         <div className="mb-6">
           <select
-            className="w-full px-5 py-4 border rounded-lg bg-background text-lg font-medium"
+            className="w-full px-3 py-2 border rounded-lg bg-background text-base md:text-lg font-medium"
             value={selectedCourse}
             onChange={e => setSelectedCourse(e.target.value)}
           >
@@ -424,7 +460,8 @@ function AssessmentResultPanel() {
               <div className="font-semibold">Course Code: <span className="font-normal">{course.code}</span></div>
               <div className="font-semibold">Instructor: <span className="font-normal">{course.instructor}</span></div>
             </div>
-            <table className="w-full text-left mb-2">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left min-w-[420px] mb-2">
               <thead>
                 <tr className="border-b">
                   <th className="py-2 px-2">Assessment Name</th>
@@ -449,7 +486,23 @@ function AssessmentResultPanel() {
                   <td className="py-2 px-2">{course.resultTotal}/100</td>
                 </tr>
               </tbody>
-            </table>
+              </table>
+            </div>
+
+            {/* Mobile-friendly assessment cards */}
+            <div className="md:hidden space-y-3">
+              {course.assessments.map(a => (
+                <div key={a.name} className="border rounded-lg p-3 bg-background">
+                  <div className="font-semibold">{a.name}</div>
+                  <div className="text-sm text-muted-foreground">Type: {a.type}</div>
+                  <div className="mt-2 flex justify-between text-sm">
+                    <div>Max: {a.max}</div>
+                    <div>Result: {a.result}</div>
+                  </div>
+                </div>
+              ))}
+              <div className="font-semibold">Totals: {course.resultTotal}/100</div>
+            </div>
             <div className="flex items-center gap-4 mt-2">
               <span className="font-semibold">Grade</span>
               <span className="px-4 py-2 rounded font-bold"
@@ -513,27 +566,40 @@ function AttendancePanel() {
     },
   ];
   return (
-    <div className="max-w-3xl mx-auto border rounded-xl p-8 mt-8">
-      <table className="w-full text-left">
-        <thead>
-          <tr className="border-b">
-            <th className="py-4 px-6">Course</th>
-            <th className="py-4 px-6">Instructor</th>
-            <th className="py-4 px-6">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {attendanceData.map((row, idx) => (
-            <tr key={row.course} className="border-b">
-              <td className="py-6 px-6 whitespace-nowrap text-base">{row.course}</td>
-              <td className="py-6 px-6 whitespace-nowrap text-base">{row.instructor}</td>
-              <td className="py-6 px-6 whitespace-nowrap text-base">
-                Present: {row.present}<br />Percentage: {row.percentage}
-              </td>
+    <div className="max-w-3xl mx-auto border rounded-xl p-6 mt-8">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left min-w-[480px]">
+          <thead>
+            <tr className="border-b">
+              <th className="py-3 px-4">Course</th>
+              <th className="py-3 px-4">Instructor</th>
+              <th className="py-3 px-4">Status</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {attendanceData.map((row, idx) => (
+              <tr key={row.course} className="border-b">
+                <td className="py-3 px-4 whitespace-nowrap text-sm md:text-base">{row.course}</td>
+                <td className="py-3 px-4 whitespace-nowrap text-sm md:text-base">{row.instructor}</td>
+                <td className="py-3 px-4 whitespace-nowrap text-sm md:text-base">
+                  Present: {row.present}<br />Percentage: {row.percentage}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Mobile-friendly attendance cards */}
+      <div className="md:hidden space-y-3 mt-4">
+        {attendanceData.map(row => (
+          <div key={row.course} className="border rounded-lg p-3 bg-background">
+            <div className="font-semibold text-sm">{row.course}</div>
+            <div className="text-sm text-muted-foreground">{row.instructor}</div>
+            <div className="mt-2 text-sm">Present: {row.present} — {row.percentage}</div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

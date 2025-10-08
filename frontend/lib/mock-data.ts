@@ -38,6 +38,7 @@ export interface StudentProfile {
   gpa: number
   totalCredits: number
   profileImage: string
+  status?: string
 }
 
 export const mockStudentProfile: StudentProfile = {
@@ -238,6 +239,10 @@ export interface TeacherProfile {
   specialization: string
   officeHours: string
   profileImage: string
+  position?: string
+  hireDate?: string
+  coursesTaught?: string[]
+  office?: string
 }
 
 export interface StudentRecord {
@@ -381,6 +386,9 @@ export interface AdminProfile {
   department: string
   role: string
   profileImage: string
+  position?: string
+  hireDate?: string
+  office?: string
 }
 
 export interface StaffMember {

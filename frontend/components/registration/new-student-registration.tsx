@@ -49,6 +49,13 @@ export function NewStudentRegistration() {
     program: "",
     programType: "", // for TVET: regular, extension, weekend
     department: "degree",
+    // commonly referenced fields
+    studentId: "",
+    yearLevel: "1",
+    success: false,
+    tvetDepartment: "",
+    fullNameEnglish: "",
+    fullNameAmharic: "",
     // New fields for both departments
     placeOfBirth: "",
     region: "",
@@ -106,6 +113,12 @@ export function NewStudentRegistration() {
         program: "",
         programType: "",
         department: formData.department,
+        studentId: "",
+        yearLevel: "1",
+        success: false,
+        tvetDepartment: "",
+        fullNameEnglish: "",
+        fullNameAmharic: "",
         placeOfBirth: "",
         region: "",
         zone: "",

@@ -124,3 +124,31 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Helper to visually hide scrollbars while keeping scroll functionality */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Tiny device tweaks: target very narrow phones (<=344px) */
+@media (max-width: 344px) {
+  .academic-title {
+    font-size: 0.8125rem !important; /* ~13px */
+    top: 8px !important;
+    letter-spacing: -0.2px !important;
+    max-width: calc(100% - 88px) !important; /* leave space for back button and header actions */
+    display: inline-block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  /* reduce header actions footprint on very small screens */
+  .header-actions-compact {
+    transform: scale(0.92) !important;
+    transform-origin: top right !important;
+  }
+}

@@ -125,9 +125,9 @@ export function Sidebar({ isOpen = false, onClose }: { isOpen?: boolean; onClose
           </aside>
         </>
       )}
-      {/* Sidebar for desktop (always visible) */}
+      {/* Sidebar for desktop (always visible and fixed) */}
       <aside
-        className={`${sidebarBase} hidden lg:flex lg:static lg:translate-x-0`}
+        className={`${sidebarBase} hidden lg:flex lg:fixed lg:top-0 lg:left-0 lg:translate-x-0`}
         style={{ width: 260 }}
         aria-hidden={isOpen ? "true" : "false"}
       >
