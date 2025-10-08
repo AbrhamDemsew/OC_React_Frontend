@@ -51,6 +51,9 @@ export function LoginForm() {
           case "admin":
             window.location.href = "/admin/dashboard"
             break
+          case "finance":
+            window.location.href = "/finance/dashboard"
+            break
           case "registration":
             // Set authentication cookie for registration staff (expires in 1 day)
             document.cookie = `registration-auth=true; path=/; max-age=86400`;

@@ -20,6 +20,7 @@ import {
   Calendar,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { logout } from "@/lib/auth"
 import { Button } from "@/components/ui/button"
 import { DashboardHeader } from "@/components/finance/dashboard-header";
 
@@ -120,7 +121,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 </Link>
               )
             })}
-            <button className="flex w-full items-center gap-3 rounded-lg bg-red-900/50 px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-red-900">
+            <button
+              className="flex w-full items-center gap-3 rounded-lg bg-red-900/50 px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-red-900"
+              onClick={() => {
+                logout()
+                // navigate to the login page after clearing session
+                if (typeof window !== "undefined") window.location.href = "/"
+              }}
+            >
               <LogOut className="h-5 w-5" />
               <span>Logout</span>
             </button>
