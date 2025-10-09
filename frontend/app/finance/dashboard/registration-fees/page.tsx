@@ -166,7 +166,12 @@ function RegistrationFeesContent() {
 
               <div className="space-y-2">
                 <Label htmlFor="programType">Program Type</Label>
-                <select id="programType" value={programType} onChange={(e) => setProgramType(e.target.value as any)} className="w-full rounded-md border p-2">
+                <select
+                  id="programType"
+                  value={programType}
+                  onChange={(e) => setProgramType(e.target.value as any)}
+                  className="w-full rounded-md border px-3 py-2 bg-transparent text-foreground dark:bg-popover dark:text-popover-foreground border-input"
+                >
                   <option value="">Select program type</option>
                   <option value="degree">Degree</option>
                   <option value="tvet">TVET</option>
@@ -176,7 +181,7 @@ function RegistrationFeesContent() {
                 {programType === "degree" && (
                   <div className="mt-2">
                     <Label htmlFor="degreeProgram">Degree Program</Label>
-                    <select id="degreeProgram" value={degreeProgram} onChange={(e) => setDegreeProgram(e.target.value)} className="w-full rounded-md border p-2">
+                    <select id="degreeProgram" value={degreeProgram} onChange={(e) => setDegreeProgram(e.target.value)} className="w-full rounded-md border px-3 py-2 bg-transparent text-foreground dark:bg-popover dark:text-popover-foreground border-input">
                       <option value="">Select degree program</option>
                       <option value="Management">Management</option>
                       <option value="Accounting and Finance">Accounting and Finance</option>
@@ -227,7 +232,7 @@ function RegistrationFeesContent() {
               <div className="grid gap-4 md:grid-cols-2 mt-3">
                 <div className="space-y-2">
                   <Label htmlFor="srProgramType">Program Type</Label>
-                  <select id="srProgramType" value={srProgramType} onChange={(e) => setSrProgramType(e.target.value as any)} className="w-full rounded-md border p-2">
+                  <select id="srProgramType" value={srProgramType} onChange={(e) => setSrProgramType(e.target.value as any)} className="w-full rounded-md border px-3 py-2 bg-transparent text-foreground dark:bg-popover dark:text-popover-foreground border-input">
                     <option value="">Select program type</option>
                     <option value="degree">Degree</option>
                     <option value="tvet">TVET</option>
@@ -236,7 +241,7 @@ function RegistrationFeesContent() {
                   {srProgramType === "degree" && (
                     <div className="mt-2">
                       <Label htmlFor="srDegreeProgram">Degree Program</Label>
-                      <select id="srDegreeProgram" value={srDegreeProgram} onChange={(e) => setSrDegreeProgram(e.target.value)} className="w-full rounded-md border p-2">
+                      <select id="srDegreeProgram" value={srDegreeProgram} onChange={(e) => setSrDegreeProgram(e.target.value)} className="w-full rounded-md border px-3 py-2 bg-transparent text-foreground dark:bg-popover dark:text-popover-foreground border-input">
                         <option value="">Select degree program</option>
                         <option value="Management">Management</option>
                         <option value="Accounting and Finance">Accounting and Finance</option>
@@ -261,7 +266,7 @@ function RegistrationFeesContent() {
 
                 <div className="space-y-2">
                   <Label htmlFor="srYearLevel">Year Level</Label>
-                  <select id="srYearLevel" value={srYearLevel} onChange={(e) => setSrYearLevel(e.target.value)} className="w-full rounded-md border p-2">
+                  <select id="srYearLevel" value={srYearLevel} onChange={(e) => setSrYearLevel(e.target.value)} className="w-full rounded-md border px-3 py-2 bg-transparent text-foreground dark:bg-popover dark:text-popover-foreground border-input">
                     <option value="1">1st Year</option>
                     <option value="2">2nd Year</option>
                     <option value="3">3rd Year</option>
@@ -269,7 +274,7 @@ function RegistrationFeesContent() {
                   </select>
 
                   <Label htmlFor="srSemester">Semester</Label>
-                  <select id="srSemester" value={srSemester} onChange={(e) => setSrSemester(e.target.value)} className="w-full rounded-md border p-2">
+                  <select id="srSemester" value={srSemester} onChange={(e) => setSrSemester(e.target.value)} className="w-full rounded-md border px-3 py-2 bg-transparent text-foreground dark:bg-popover dark:text-popover-foreground border-input">
                     <option value="1">1st Semester</option>
                     <option value="2">2nd Semester</option>
                   </select>
