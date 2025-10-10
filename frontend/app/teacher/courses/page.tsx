@@ -27,7 +27,7 @@ export default function TeacherCoursesPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <TeacherHeader profile={mockTeacherProfile} onLogout={handleLogout} />
+     
 
       <main className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8">

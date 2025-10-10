@@ -11,11 +11,12 @@ import Image from "next/image";
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: GraduationCap, href: "/teacher/dashboard" },
   { id: "courses", label: "My Courses", icon: BookOpen, href: "/teacher/courses" },
-  { id: "students", label: "Students", icon: User, href: "/teacher/students" },
-  { id: "grades", label: "Grade Entry", icon: ClipboardList, href: "/teacher/courses" },
+  { id: "attendance", label: "Attendance", icon: User, href: "/teacher/attendance" },
+  { id: "manage-grades", label: "Manage Grades", icon: ClipboardList, href: "/teacher/manage-grades" },
 ];
 
 const bottomNavItems = [
+  { id: "profile", label: "Profile", icon: User, href: "/teacher/profile" },
   { id: "settings", label: "Settings", icon: Settings, href: "/teacher/settings" },
 ];
 
