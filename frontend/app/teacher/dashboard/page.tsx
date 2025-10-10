@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { getCurrentUser, logout } from "@/lib/auth"
-import { TeacherHeader } from "@/components/teacher/teacher-header"
 import { TeacherStats } from "@/components/teacher/teacher-stats"
 import { TeacherCourseList } from "@/components/teacher/teacher-course-list"
 import { UpcomingClasses } from "@/components/teacher/upcoming-classes"
@@ -53,14 +52,6 @@ export default function TeacherDashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <TeacherHeader
-        profile={mockTeacherProfile}
-        onLogout={() => {
-          logout()
-          router.push("/")
-        }}
-      />
-
       <main className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-balance mb-2">
