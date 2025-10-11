@@ -60,9 +60,13 @@ export function NewStudentRegistration() {
     placeOfBirth: "",
     region: "",
     zone: "",
-    dateOfBirth: "",
-    month: "",
-    year: "",
+  dateOfBirth: "",
+  month: "",
+  year: "",
+  entryYear: "",
+  degreeEligibility: "", // 'entrance' or 'coc'
+  entranceExamPoint: "",
+  cocSelections: { level1: false, level2: false, level3: false, level4: false },
     sex: "",
     age: "",
     country: "",
@@ -125,6 +129,10 @@ export function NewStudentRegistration() {
         dateOfBirth: "",
         month: "",
         year: "",
+  entryYear: "",
+  degreeEligibility: "",
+  entranceExamPoint: "",
+  cocSelections: { level1: false, level2: false, level3: false, level4: false },
         sex: "",
         age: "",
         country: "",
@@ -279,28 +287,15 @@ export function NewStudentRegistration() {
                   </div>
                 </div>
 
-                {/* Date of Birth Information */}
+                {/* Birth day and Age Information */}
                 <div className="grid gap-4 md:grid-cols-3">
                   <div className="space-y-2">
-                    <Label htmlFor="month">Month *</Label>
-                    <Select value={formData.month} onValueChange={(value) => setFormData({ ...formData, month: value })}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select month" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((month) => (
-                          <SelectItem key={month} value={month}>{month}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="year">Year *</Label>
+                    <Label htmlFor="dateOfBirth">Birth day *</Label>
                     <Input
-                      id="year"
-                      type="number"
-                      value={formData.year}
-                      onChange={(e) => setFormData({ ...formData, year: e.target.value })}
+                      id="dateOfBirth"
+                      type="date"
+                      value={formData.dateOfBirth}
+                      onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
                       required
                     />
                   </div>
@@ -311,6 +306,17 @@ export function NewStudentRegistration() {
                       type="number"
                       value={formData.age}
                       onChange={(e) => setFormData({ ...formData, age: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="entryYear">Entry Year *</Label>
+                    <Input
+                      id="entryYear"
+                      type="number"
+                      placeholder="2025"
+                      value={formData.entryYear}
+                      onChange={(e) => setFormData({ ...formData, entryYear: e.target.value })}
                       required
                     />
                   </div>
@@ -384,18 +390,51 @@ export function NewStudentRegistration() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="cocLevel">COC Level *</Label>
-                    <Select value={formData.cocLevel} onValueChange={(value) => setFormData({ ...formData, cocLevel: value })}>
+                    <Label htmlFor="degreeEligibility">Eligibility Method *</Label>
+                    <Select value={formData.degreeEligibility} onValueChange={(value) => setFormData({ ...formData, degreeEligibility: value })}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select COC level" />
+                        <SelectValue placeholder="Select eligibility" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">Level I</SelectItem>
-                        <SelectItem value="2">Level II</SelectItem>
-                        <SelectItem value="3">Level III</SelectItem>
-                        <SelectItem value="4">Level IV</SelectItem>
+                        <SelectItem value="entrance">Entrance Exam Point</SelectItem>
+                        <SelectItem value="coc">Level IV COC</SelectItem>
                       </SelectContent>
                     </Select>
+
+                    {/* Conditional inputs based on eligibility */}
+                    {formData.degreeEligibility === "entrance" && (
+                      <div className="mt-2">
+                        <Label htmlFor="entranceExamPoint">Entrance Exam Point *</Label>
+                        <Input
+                          id="entranceExamPoint"
+                          type="number"
+                          placeholder="e.g. 72"
+                          value={formData.entranceExamPoint}
+                          onChange={(e) => setFormData({ ...formData, entranceExamPoint: e.target.value })}
+                        />
+                      </div>
+                    )}
+
+                    {formData.degreeEligibility === "coc" && (
+                      <div className="mt-2 grid grid-cols-2 gap-2">
+                        <div className="flex items-center gap-2">
+                          <input id="coc1" type="checkbox" checked={formData.cocSelections.level1} onChange={(e) => setFormData({ ...formData, cocSelections: { ...formData.cocSelections, level1: e.target.checked } })} />
+                          <Label htmlFor="coc1">Level I</Label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input id="coc2" type="checkbox" checked={formData.cocSelections.level2} onChange={(e) => setFormData({ ...formData, cocSelections: { ...formData.cocSelections, level2: e.target.checked } })} />
+                          <Label htmlFor="coc2">Level II</Label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input id="coc3" type="checkbox" checked={formData.cocSelections.level3} onChange={(e) => setFormData({ ...formData, cocSelections: { ...formData.cocSelections, level3: e.target.checked } })} />
+                          <Label htmlFor="coc3">Level III</Label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input id="coc4" type="checkbox" checked={formData.cocSelections.level4} onChange={(e) => setFormData({ ...formData, cocSelections: { ...formData.cocSelections, level4: e.target.checked } })} />
+                          <Label htmlFor="coc4">Level IV</Label>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -423,9 +462,9 @@ export function NewStudentRegistration() {
               <CardContent className="space-y-6">
                 {/* TVET Department Selection */}
                 <div className="space-y-2">
-                     {/* Student ID (TVET only) */}
-                <div className="space-y-2">
-                </div>
+         {/* Student ID (TVET only) */}
+       <div className="space-y-2">
+       </div>
                 {/* Photo Upload Section */}
                 <div className="space-y-2">
                   <Label>Student Photo</Label>
@@ -452,6 +491,17 @@ export function NewStudentRegistration() {
                     onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
                     required
                   />
+                  <div className="mt-2">
+                    <Label htmlFor="entryYear">Entry Year *</Label>
+                    <Input
+                      id="entryYear"
+                      type="number"
+                      placeholder="2025"
+                      value={formData.entryYear}
+                      onChange={(e) => setFormData({ ...formData, entryYear: e.target.value })}
+                      required
+                    />
+                  </div>
                   <Label htmlFor="tvetDepartment">Department *</Label>
                   <Select value={formData.tvetDepartment || ""} onValueChange={(value) => setFormData({ ...formData, tvetDepartment: value })}>
                     <SelectTrigger>
