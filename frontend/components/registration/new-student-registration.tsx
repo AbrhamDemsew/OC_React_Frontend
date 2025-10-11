@@ -683,38 +683,18 @@ export function NewStudentRegistration() {
                   </Select>
                 </div>
 
-                {/* Best 7 Subjects and Grades */}
-                <div className="space-y-4">
-                  <Label>The best seven subjects and grades *</Label>
-                  {formData.previousLevelGrades.map((_, index) => (
-                    <div key={index} className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Input
-                          placeholder={`Subject ${index + 1}`}
-                          value={formData.previousLevelGrades[index].subject}
-                          onChange={(e) => {
-                            const newGrades = [...formData.previousLevelGrades]
-                            newGrades[index].subject = e.target.value
-                            setFormData({ ...formData, previousLevelGrades: newGrades })
-                          }}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Input
-                          placeholder="Grade"
-                          value={formData.previousLevelGrades[index].grade}
-                          onChange={(e) => {
-                            const newGrades = [...formData.previousLevelGrades]
-                            newGrades[index].grade = e.target.value
-                            setFormData({ ...formData, previousLevelGrades: newGrades })
-                          }}
-                          required
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <div className="space-y-4"></div>
+              <div className="space-y-2">
+                <Label htmlFor="entranceExamPoint">Entrance Exam Point</Label>
+                <Input
+                  id="entranceExamPoint"
+                  type="number"
+                  placeholder="e.g. 72"
+                  value={formData.entranceExamPoint}
+                  onChange={(e) => setFormData({ ...formData, entranceExamPoint: e.target.value })}
+                />
+                <p className="text-xs text-muted-foreground mt-1">Fill if the student took an entrance exam.</p>
+              </div>
 
                 {/* Submit Button */}
                 <div className="flex justify-end">
