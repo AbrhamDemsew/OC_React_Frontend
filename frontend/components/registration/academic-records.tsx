@@ -7,12 +7,19 @@ import { Input } from "@/components/registration/ui/input"
 import { Label } from "@/components/registration/ui/label"
 import { Badge } from "@/components/registration/ui/badge"
 import { Search, FileText, Download, GraduationCap } from "lucide-react"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { dataStore } from "@/lib/data-store"
 
 export function AcademicRecords() {
   const [studentId, setStudentId] = useState("")
   const [student, setStudent] = useState<any>(null)
   const [grades, setGrades] = useState<any[]>([])
+  const [activeDepartmentTab, setActiveDepartmentTab] = useState<"degree" | "tvet">("degree")
+  const [tvetSubcategory, setTvetSubcategory] = useState<string>("all")
+  const [degreeSubcategory, setDegreeSubcategory] = useState<string>("all")
+  const [entryYearFilter, setEntryYearFilter] = useState<string>("")
+  const [filteredStudents, setFilteredStudents] = useState<any[]>([])
 
   const handleSearch = () => {
     const foundStudent = dataStore.getStudentByStudentId(studentId)
@@ -24,6 +31,51 @@ export function AcademicRecords() {
       setStudent(null)
       setGrades([])
     }
+  }
+
+  const handleFilterStudents = () => {
+    if (activeDepartmentTab === "degree") {
+      // Degree filtering: match Management or Accounting & Finance and entry year
+      const students = dataStore.getStudents().filter((s) => {
+        if (s.department && s.department !== "Degree") return false
+
+        if (degreeSubcategory && degreeSubcategory !== "all") {
+          const prog = (s.program || "").toLowerCase()
+          if (degreeSubcategory === "management" && !prog.includes("management")) return false
+          if (
+            degreeSubcategory === "accounting" &&
+            !prog.includes("accounting") &&
+            !prog.includes("finance") &&
+            !prog.includes("accounting & finance")
+          )
+            return false
+        }
+
+        if (entryYearFilter && s.entryYear !== entryYearFilter) return false
+
+        return true
+      })
+      setFilteredStudents(students)
+      return
+    }
+
+    // TVET filtering: match tvet program subcategories and entry year
+    const students = dataStore.getStudents().filter((s) => {
+      // TVET students may have program names matching subcategories or department set to 'TVET'
+      if (s.department && s.department !== "TVET") return false
+
+      if (tvetSubcategory && tvetSubcategory !== "all") {
+        const prog = (s.program || "").toLowerCase()
+        const sub = tvetSubcategory.toLowerCase()
+        if (!prog.includes(sub)) return false
+      }
+
+      if (entryYearFilter && s.entryYear !== entryYearFilter) return false
+
+      return true
+    })
+
+    setFilteredStudents(students)
   }
 
   const calculateGPA = () => {
@@ -74,6 +126,105 @@ export function AcademicRecords() {
               <Search className="h-4 w-4 mr-2" />
               Search
             </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Department Tabs (Degree / TVET) and Filters */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Search className="h-5 w-5" />
+            Filter Students by Department & Year
+          </CardTitle>
+          <CardDescription>Choose Degree or TVET, then filter by subcategory and entry year</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Tabs value={activeDepartmentTab} onValueChange={(v) => setActiveDepartmentTab(v as any)}>
+            <TabsList>
+              <TabsTrigger value="degree">Degree</TabsTrigger>
+              <TabsTrigger value="tvet">TVET</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="degree">
+              <div className="grid gap-3 md:grid-cols-3">
+                <div>
+                  <Label>Degree Subcategory</Label>
+                  <Select onValueChange={(v) => setDegreeSubcategory(v)}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All</SelectItem>
+                      <SelectItem value="management">Management</SelectItem>
+                      <SelectItem value="accounting">Accounting & Finance</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="entryYearDegree">Entry Year</Label>
+                  <Input id="entryYearDegree" placeholder="e.g., 2022" value={entryYearFilter} onChange={(e) => setEntryYearFilter(e.target.value)} />
+                </div>
+                <div className="flex items-end">
+                  <Button onClick={handleFilterStudents}>Apply Filters</Button>
+                </div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="tvet">
+              <div className="grid gap-3 md:grid-cols-3">
+                <div>
+                  <Label>TVET Subcategory</Label>
+                  <Select onValueChange={(v) => setTvetSubcategory(v)}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All</SelectItem>
+                      <SelectItem value="pharmacy">Pharmacy</SelectItem>
+                      <SelectItem value="marketing">Marketing & Sales</SelectItem>
+                      <SelectItem value="information technology">Information Technology</SelectItem>
+                      <SelectItem value="database administration">Database Administration</SelectItem>
+                      <SelectItem value="building electrical installation">Building Electrical installation</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="entryYearTvet">Entry Year</Label>
+                  <Input id="entryYearTvet" placeholder="e.g., 2022" value={entryYearFilter} onChange={(e) => setEntryYearFilter(e.target.value)} />
+                </div>
+                <div className="flex items-end">
+                  <Button onClick={handleFilterStudents}>Apply Filters</Button>
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Results list */}
+          <div className="mt-4">
+            {filteredStudents.length > 0 ? (
+              <div className="space-y-2">
+                {filteredStudents.map((fs) => (
+                  <div
+                    key={fs.id}
+                    className="flex items-center justify-between p-3 border rounded hover:bg-muted cursor-pointer"
+                    onClick={() => {
+                      setStudent(fs)
+                      const studentGrades = dataStore.getGradesByStudentId(fs.id)
+                      setGrades(studentGrades)
+                    }}
+                  >
+                    <div>
+                      <div className="font-medium">{fs.firstName} {fs.lastName}</div>
+                      <div className="text-sm text-muted-foreground">{fs.studentId} — {fs.program}</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">{fs.entryYear || 'N/A'}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-sm text-muted-foreground">No students match the filters</div>
+            )}
           </div>
         </CardContent>
       </Card>

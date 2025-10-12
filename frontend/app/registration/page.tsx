@@ -2,29 +2,24 @@
 
 import { useState } from "react"
 import { dataStore } from "@/lib/data-store"
-import RegisterStudent from "@/components/registration/register-student"
+// RegisterStudent removed per request
 import { AddDropRequests } from "@/components/registration/add-drop-requests"
-import { PaymentVerification } from "@/components/registration/payment-verification"
-import { ScheduleViewer } from "@/components/registration/schedule-viewer"
+// PaymentVerification and ScheduleViewer removed per request
 import { ReportsDashboard } from "@/components/registration/reports-dashboard"
-import { NewStudentRegistration } from "@/components/registration/new-student-registration"
+// NewStudentRegistration removed per request
 import { AcademicRecords } from "@/components/registration/academic-records"
-import { SemesterTracking } from "@/components/registration/semester-tracking"
 import { Sidebar } from "@/components/registration/sidebar"
+import { SemesterTracking } from "@/components/registration/semester-tracking"
 import { RegistrationHeader } from "@/components/registration/header"
 import { ProfilePage } from "@/components/registration/profile-page"
 import { SettingsPage } from "@/components/registration/settings-page"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { UserPlus, FileEdit, CreditCard, FileText, BookOpen, ClipboardList } from "lucide-react"
+import { UserPlus, FileEdit, FileText, BookOpen, ClipboardList } from "lucide-react"
 
 type TabType =
   | "overview"
-  | "new-student"
-  | "register"
   | "add-drop"
-  | "payments"
-  | "schedules"
   | "reports"
   | "academic"
   | "semester"
@@ -38,18 +33,12 @@ export default function RegistrationPortal() {
   }
 
   const pendingRequests = dataStore.getPendingAddDropRequests().length
-  const pendingPayments = dataStore.getPayments().filter((p) => p.status === "pending").length
 
   return (
     <>
       <RegistrationHeader setActiveTab={handleSetActiveTab} />
       <div className="flex min-h-screen bg-background">
-        <Sidebar
-          activeTab={activeTab}
-          setActiveTab={handleSetActiveTab}
-          pendingRequests={pendingRequests}
-          pendingPayments={pendingPayments}
-        />
+        <Sidebar activeTab={activeTab} setActiveTab={handleSetActiveTab} pendingRequests={pendingRequests} />
 
         <main className="flex-1 lg:ml-64 transition-all duration-300">
           <div className="container mx-auto px-6 py-8">
@@ -82,7 +71,7 @@ export default function RegistrationPortal() {
                           return dataStore.getSemesterEnrollments().filter(e => e.year === year && e.semester === semester && e.status === 'enrolled').length;
                         })()}
                       </div>
-                      <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("register")}>View registrations →</Button>
+                      <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("reports")}>View registrations →</Button>
                     </CardContent>
                   </Card>
                   <Card>
@@ -99,21 +88,7 @@ export default function RegistrationPortal() {
                     </CardContent>
                   </Card>
 
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <CreditCard className="h-5 w-5 text-chart-2" />
-                      Pending Payments
-                    </CardTitle>
-                    <CardDescription>Payments awaiting verification</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-3xl font-bold text-foreground">{pendingPayments}</div>
-                    <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("payments")}>
-                      Verify payments →
-                    </Button>
-                  </CardContent>
-                </Card>
+                {/* Pending Payments removed per request */}
 
                 <Card>
                   <CardHeader>
@@ -127,8 +102,8 @@ export default function RegistrationPortal() {
                     <div className="text-3xl font-bold text-foreground">
                       {dataStore.getStudents().filter((s) => s.status === "active").length}
                     </div>
-                    <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("register")}>
-                      Register student →
+                    <Button variant="link" className="mt-2 px-0" onClick={() => setActiveTab("academic")}>
+                      View students →
                     </Button>
                   </CardContent>
                 </Card>
@@ -140,28 +115,7 @@ export default function RegistrationPortal() {
                   <CardDescription>Common registration tasks</CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
-                  <Button
-                    variant="outline"
-                    className="justify-start gap-2 h-auto py-4 bg-transparent"
-                    onClick={() => setActiveTab("new-student")}
-                  >
-                    <UserPlus className="h-5 w-5" />
-                    <div className="text-left">
-                      <div className="font-medium">Register New Student</div>
-                      <div className="text-xs text-muted-foreground">Create student profile</div>
-                    </div>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="justify-start gap-2 h-auto py-4 bg-transparent"
-                    onClick={() => setActiveTab("register")}
-                  >
-                    <UserPlus className="h-5 w-5" />
-                    <div className="text-left">
-                      <div className="font-medium">Register Student</div>
-                      <div className="text-xs text-muted-foreground">Enroll student in courses</div>
-                    </div>
-                  </Button>
+                  {/* Register actions removed per request */}
                   <Button
                     variant="outline"
                     className="justify-start gap-2 h-auto py-4 bg-transparent"
@@ -211,11 +165,8 @@ export default function RegistrationPortal() {
             </div>
           )}
 
-          {activeTab === "new-student" && <NewStudentRegistration />}
-          {activeTab === "register" && <RegisterStudent />}
+          {/* New student / Register student / payment / schedule pages removed */}
           {activeTab === "add-drop" && <AddDropRequests />}
-          {activeTab === "payments" && <PaymentVerification />}
-          {activeTab === "schedules" && <ScheduleViewer />}
           {activeTab === "reports" && <ReportsDashboard />}
           {activeTab === "academic" && <AcademicRecords />}
           {activeTab === "semester" && <SemesterTracking />}

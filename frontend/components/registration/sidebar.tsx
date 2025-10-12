@@ -26,19 +26,15 @@ type SidebarProps = {
   activeTab: string
   setActiveTab: (tab: string) => void
   pendingRequests: number
-  pendingPayments: number
 }
 
-export function Sidebar({ activeTab, setActiveTab, pendingRequests, pendingPayments }: SidebarProps) {
+export function Sidebar({ activeTab, setActiveTab, pendingRequests }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
 
   const navItems = [
     { id: "overview", label: "Overview", icon: GraduationCap },
-    { id: "new-student", label: "New Student", icon: UserPlus },
-    { id: "register", label: "Register Students", icon: UserPlus },
     { id: "add-drop", label: "Add/Drop Requests", icon: FileEdit, badge: pendingRequests },
-    { id: "payments", label: "Verify Payments", icon: CreditCard, badge: pendingPayments },
-    { id: "schedules", label: "View Schedules", icon: Calendar },
+    // Verify Payments, View Schedules and Register Students removed per request
     { id: "reports", label: "Reports", icon: FileText },
     { id: "academic", label: "Academic Records", icon: BookOpen },
     { id: "semester", label: "Semester Tracking", icon: ClipboardList },

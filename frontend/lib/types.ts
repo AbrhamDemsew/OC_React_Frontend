@@ -12,6 +12,10 @@ export interface Student {
   program: string
   department?: string
   yearLevel: number
+  // registrationState reflects whether the registration/payment is pending or approved
+  registrationState?: "pending" | "approved"
+  // entryYear represents the academic entry year for the student (e.g., 2025)
+  entryYear?: string
   semester?: number
   status: "active" | "inactive" | "graduated"
   enrollmentDate: string

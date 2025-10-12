@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { DashboardLayout } from "@/components/finance/dashboard-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/finance/ui/button"
@@ -10,6 +10,8 @@ import { Badge } from "@/components/finance/ui/badge"
 // using native select/checkbox here to avoid runtime bundler issues
 import { Search, Printer, DollarSign, UserPlus, AlertCircle } from "lucide-react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/finance/ui/table"
+import { dataStore } from "@/lib/data-store"
+import type { Student, Payment } from "@/lib/types"
 
 function RegistrationFeesContent() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -55,6 +57,55 @@ function RegistrationFeesContent() {
     { id: "STU002", name: "Jane Smith", program: "Business Admin", amount: 5000, dueDate: "2024-01-15" },
     { id: "STU003", name: "Mike Johnson", program: "Engineering", amount: 5000, dueDate: "2024-01-15" },
   ]
+
+  // Pending registrations loaded from data store
+  const [pendingStudents, setPendingStudents] = useState([] as Student[])
+  const [amounts, setAmounts] = useState({} as Record<string, number>)
+
+  useEffect(() => {
+    const loadPending = () => {
+      const list = dataStore.getStudents().filter((s) => s.registrationState === "pending")
+      setPendingStudents(list)
+      // initialize amounts for each pending student from existing payment or default
+      const amts: Record<string, number> = {}
+      list.forEach((s) => {
+        const p = dataStore.getPaymentsByStudentId(s.id).find((pp) => pp.paymentType === "registration")
+        amts[s.id] = p ? p.amount : 100
+      })
+      setAmounts(amts)
+    }
+
+    loadPending()
+    // no subscribe in mock datastore; if you add eventing, call loadPending on updates
+  }, [])
+
+  const recordPaymentForStudent = (student: Student) => {
+    const amt = amounts[student.id] ?? 100
+    const existing = dataStore.getPaymentsByStudentId(student.id).find((p) => p.paymentType === "registration")
+
+    if (existing) {
+      dataStore.updatePayment(existing.id, { amount: amt, status: "verified", paymentDate: new Date().toISOString() })
+      dataStore.approvePayment(existing.id, "finance-user")
+    } else {
+      const payment: Payment = {
+        id: `pay-${Date.now()}`,
+        studentId: student.id,
+        amount: amt,
+        paymentType: "registration",
+        paymentDate: new Date().toISOString(),
+        status: "verified",
+        referenceNumber: `REG-${student.studentId}`,
+      }
+      dataStore.createPayment(payment)
+      dataStore.approvePayment(payment.id, "finance-user")
+    }
+
+    // refresh pending list
+    const list = dataStore.getStudents().filter((s) => s.registrationState === "pending")
+    setPendingStudents(list)
+    alert(`Payment recorded and registration approved for ${student.firstName} ${student.lastName}`)
+  }
+  
 
   return (
     <div className="space-y-6 p-6">
@@ -326,18 +377,38 @@ function RegistrationFeesContent() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {unpaidStudents.map((student) => (
-                <TableRow key={student.id}>
-                  <TableCell className="font-medium">{student.id}</TableCell>
-                  <TableCell>{student.name}</TableCell>
-                  <TableCell>{student.program}</TableCell>
-                  <TableCell>${new Intl.NumberFormat('en-US').format(student.amount)}</TableCell>
-                  <TableCell>{student.dueDate}</TableCell>
-                  <TableCell>
-                    <Badge variant="destructive">Unpaid</Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {pendingStudents.length > 0 ? (
+                pendingStudents.map((student) => (
+                  <TableRow key={student.id}>
+                    <TableCell className="font-medium">{student.studentId}</TableCell>
+                    <TableCell>{student.firstName} {student.lastName}</TableCell>
+                    <TableCell>{student.program}</TableCell>
+                    <TableCell>
+                      <Input value={String(amounts[student.id] ?? 100)} type="number" onChange={(e) => setAmounts((s) => ({ ...s, [student.id]: Number(e.target.value) }))} />
+                    </TableCell>
+                    <TableCell>{new Intl.DateTimeFormat('en-CA').format(new Date())}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline">Pending</Badge>
+                        <Button size="sm" onClick={() => recordPaymentForStudent(student)}>Register & Approve</Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                unpaidStudents.map((student) => (
+                  <TableRow key={student.id}>
+                    <TableCell className="font-medium">{student.id}</TableCell>
+                    <TableCell>{student.name}</TableCell>
+                    <TableCell>{student.program}</TableCell>
+                    <TableCell>${new Intl.NumberFormat('en-US').format(student.amount)}</TableCell>
+                    <TableCell>{student.dueDate}</TableCell>
+                    <TableCell>
+                      <Badge variant="destructive">Unpaid</Badge>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

@@ -126,6 +126,25 @@ class DataStore {
     }
   }
 
+  // Create a payment and push to store
+  createPayment(payment: Payment) {
+    this.payments.push(payment)
+  }
+
+  // Approve a payment: mark payment verified and set student's registrationState to approved
+  approvePayment(paymentId: string, verifiedBy: string) {
+    const pIndex = this.payments.findIndex((p) => p.id === paymentId)
+    if (pIndex !== -1) {
+      this.payments[pIndex] = { ...this.payments[pIndex], status: "verified", verifiedBy }
+      const student = this.getStudentById(this.payments[pIndex].studentId)
+      if (student) {
+        student.registrationState = "approved"
+        // Mark student active upon approval
+        student.status = "active"
+      }
+    }
+  }
+
   // Methods for grades
   getGrades() {
     return this.grades

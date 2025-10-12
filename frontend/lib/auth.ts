@@ -1,5 +1,5 @@
 // Authentication utilities and mock user data
-export type UserRole = "student" | "teacher" | "admin" | "registration" | "finance"
+export type UserRole = "student" | "teacher" | "admin" | "registration" | "registrial" | "finance"
 
 export interface User {
   id: string
@@ -57,6 +57,14 @@ export const mockUsers: User[] = [
     department: "Finance",
     profileImage: "/placeholder-logo.png",
   },
+  {
+    id: "6",
+    email: "staff2@oromia.edu.et",
+    name: "Registrial Staff",
+    role: "registrial",
+    department: "Registrar Office",
+    profileImage: "/staff-profile.png",
+  },
 ]
 
 // Mock authentication function
@@ -74,6 +82,7 @@ export async function authenticateUser(email: string, password: string): Promise
     (user.role === "teacher" && password === "teacher123") ||
     (user.role === "admin" && password === "admin123") ||
     (user.role === "registration" && password === "staff123")
+  || (user.role === "registrial" && password === "clone123")
   || (user.role === "finance" && password === "finance123")
 
   if (!validPassword) {

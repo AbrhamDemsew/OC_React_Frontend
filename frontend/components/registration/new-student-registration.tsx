@@ -18,6 +18,7 @@ export function NewStudentRegistration() {
   const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState<string>("") 
   const [success, setSuccess] = useState(false)
+  const [lastPaymentId, setLastPaymentId] = useState<string | null>(null)
 
   // Handle photo change
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -98,12 +99,29 @@ export function NewStudentRegistration() {
       photoUrl: photoPreview || `/placeholder.svg?height=100&width=100&query=student portrait`,
       program: formData.program,
       yearLevel: Number.parseInt(formData.yearLevel),
+      // mark registration pending until finance approves
+      registrationState: "pending",
+      entryYear: formData.entryYear || undefined,
       status: "active",
       enrollmentDate: new Date().toISOString().split("T")[0],
       department: formData.department,
     }
 
+    // Add student and create a pending payment for registration
     dataStore.addStudent(newStudent)
+
+    const payment = {
+      id: `pay-${Date.now()}`,
+      studentId: newStudent.id,
+      amount: 100, // default registration fee (adjust as needed)
+      paymentType: "registration" as const,
+      paymentDate: new Date().toISOString(),
+      status: "pending" as const,
+      referenceNumber: `REG-${newStudent.studentId}`,
+    }
+
+    dataStore.createPayment(payment)
+    setLastPaymentId(payment.id)
     setSuccess(true)
 
     // Reset form with all fields
@@ -152,6 +170,14 @@ export function NewStudentRegistration() {
     }, 2000)
   }
 
+
+  // Dev helper to simulate finance approval (verifies payment and approves student)
+  const simulateFinanceApprove = (paymentId: string) => {
+    dataStore.approvePayment(paymentId, "finance-user")
+    // reflect change in local state to show approved UI
+    setFormData({ ...formData, /* no-op; registration state is in store */ })
+    setSuccess(false)
+  }
   return (
     <div className="space-y-6" suppressHydrationWarning>
       <div>
@@ -165,6 +191,23 @@ export function NewStudentRegistration() {
             <div className="flex items-center gap-2 text-green-600">
               <CheckCircle2 className="h-5 w-5" />
               <p className="font-medium">Student registered successfully!</p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {lastPaymentId && (
+        <Card className="border-yellow-500 bg-yellow-500/10">
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-medium text-yellow-800">Registration pending</p>
+                <p className="text-sm text-muted-foreground">We sent registration details to Finance. Payment reference: <span className="font-mono">{lastPaymentId}</span></p>
+              </div>
+              <div className="flex items-center gap-2">
+                {/* Dev-only: simulate finance approval */}
+                <Button variant="secondary" onClick={() => lastPaymentId && simulateFinanceApprove(lastPaymentId)}>Simulate Finance Approve</Button>
+              </div>
             </div>
           </CardContent>
         </Card>
