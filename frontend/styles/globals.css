@@ -52,7 +52,8 @@
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  /* Brighter muted foreground in dark mode for better contrast */
+  --muted-foreground: oklch(0.86 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.396 0.141 25.723);
@@ -73,6 +74,13 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
+}
+
+/* Ensure native selects use the readable foreground color in dark mode */
+.dark select,
+.dark select * {
+  color: var(--foreground) !important;
+  -webkit-text-fill-color: var(--foreground) !important; /* Safari/Chromium */
 }
 
 @theme inline {
