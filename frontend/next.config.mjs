@@ -9,6 +9,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Enable static HTML export when using `next build` + output: 'export'
+  output: 'export',
 }
 
 export default nextConfig
