@@ -11,7 +11,6 @@ import { Checkbox } from "@/components/finance/ui/checkbox"
 
 export default function NotificationsPage() {
   return (
-    <DashboardLayout>
       <div className="p-6">
         <div className="mb-6">
           <h1 className="text-3xl font-bold">Send Notification</h1>
@@ -84,6 +83,5 @@ export default function NotificationsPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardLayout>
   )
 }

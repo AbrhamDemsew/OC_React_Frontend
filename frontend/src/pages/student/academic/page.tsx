@@ -25,12 +25,7 @@ export default function AcademicPage() {
     { key: "attendance", label: "Attendance" },
   ];
 
-  useEffect(() => {
-    const user = getCurrentUser();
-    if (!user || user.role !== "student") {
-      router.push("/");
-    }
-  }, [router]);
+
 
   // Update tab if URL param changes
   useEffect(() => {

@@ -30,7 +30,6 @@ const reports = [
 
 export default function ReportsPage() {
   return (
-    <DashboardLayout>
       <div className="p-6">
         <div className="mb-6">
           <h1 className="text-3xl font-bold">Reports</h1>
@@ -78,6 +77,5 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardLayout>
   )
 }

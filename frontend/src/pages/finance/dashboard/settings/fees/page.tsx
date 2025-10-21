@@ -16,7 +16,6 @@ const feeStructure = [
 
 export default function FeeSettingsPage() {
   return (
-    <DashboardLayout>
       <div className="p-6">
         <div className="mb-6">
           <h1 className="text-3xl font-bold">Fee Settings</h1>
@@ -82,6 +81,5 @@ export default function FeeSettingsPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardLayout>
   )
 }

@@ -504,8 +504,6 @@ function MonthlyFeesContent() {
 
 export default function MonthlyFeesPage() {
   return (
-    <DashboardLayout>
       <MonthlyFeesContent />
-    </DashboardLayout>
   )
 }

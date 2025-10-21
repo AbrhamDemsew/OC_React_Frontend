@@ -4,6 +4,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Bell, CheckCircle, AlertCircle } from "lucide-react";
 import { HeaderActions } from "@/components/student/header-actions";
+import { mockStudentProfile } from "@/lib/mock-data";
 
 const currentMonth = "October 2025";
 const paymentStatus = "Paid"; // or "Due"
@@ -60,10 +61,10 @@ export default function CheckPaymentPage() {
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-3xl font-bold">Check Payment</h1>
           <HeaderActions
-            imagePreview={require('@/lib/mock-data').mockStudentProfile.profileImage}
-            profile={require('@/lib/mock-data').mockStudentProfile}
-            firstName={require('@/lib/mock-data').mockStudentProfile.name.split(" ")[0]}
-            lastName={require('@/lib/mock-data').mockStudentProfile.name.split(" ")[1]}
+            imagePreview={mockStudentProfile.profileImage}
+            profile={mockStudentProfile}
+            firstName={mockStudentProfile.name.split(" ")[0]}
+            lastName={mockStudentProfile.name.split(" ")[1]}
           />
         </div>
         <p className="text-muted-foreground mb-8">View your monthly payment status, payment history, and notifications.</p>

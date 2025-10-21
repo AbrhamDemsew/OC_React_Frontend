@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { mockAdminProfile } from "@/lib/mock-data"
-import Link from "next/dist/client/link"
+import Link from "next/link";
 
 export default function AdminProfilePage() {
   const [profile, setProfile] = useState({ ...mockAdminProfile })

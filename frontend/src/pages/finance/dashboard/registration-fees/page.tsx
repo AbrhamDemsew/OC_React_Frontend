@@ -419,8 +419,6 @@ function RegistrationFeesContent() {
 
 export default function RegistrationFeesPage() {
   return (
-    <DashboardLayout>
       <RegistrationFeesContent />
-    </DashboardLayout>
-  )
+  );
 }

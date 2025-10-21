@@ -9,7 +9,6 @@ import { Settings, Bell, Shield, Database } from "lucide-react"
 
 export default function SettingsPage() {
   return (
-    <DashboardLayout>
       <div className="p-6">
         <div className="mb-6">
           <h1 className="text-3xl font-bold">Settings</h1>
@@ -111,6 +110,5 @@ export default function SettingsPage() {
           </Card>
         </div>
       </div>
-    </DashboardLayout>
   )
 }

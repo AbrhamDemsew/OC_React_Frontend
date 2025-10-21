@@ -21,45 +21,7 @@ export default function StudentDashboard() {
   const [isLoading, setIsLoading] = useState(true)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
-  useEffect(() => {
-    console.log("Student dashboard - checking authentication")
-    const checkAuth = () => {
-      if (typeof window === "undefined" || !window.localStorage) {
-        console.log("localStorage not available")
-        return
-      }
 
-      const userJson = localStorage.getItem("currentUser")
-      console.log("Raw localStorage data:", userJson)
-
-      const user = getCurrentUser()
-      console.log("Parsed user:", user)
-
-      if (!user || user.role !== "student") {
-        console.log("No valid student user found, redirecting to login")
-        router.push("/")
-      } else {
-        console.log("Student authenticated successfully")
-        setIsAuthenticated(true)
-      }
-      setIsLoading(false)
-    }
-
-    const timer = setTimeout(checkAuth, 200)
-    return () => clearTimeout(timer)
-  }, [router])
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    )
-  }
-
-  if (!isAuthenticated) {
-    return null;
-  }
 
   // For demo, assume current courses are those in mockAcademicHistory with status 'in-progress'
   const currentCourses = mockAcademicHistory.filter((course) => course.status === "in-progress");

@@ -23,7 +23,6 @@ const paymentHistory = [
 
 export default function HistoryPage() {
   return (
-    <DashboardLayout>
       <div className="p-6">
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -80,6 +79,5 @@ export default function HistoryPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardLayout>
   )
 }
