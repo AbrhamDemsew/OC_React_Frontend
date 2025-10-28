@@ -31,7 +31,7 @@ export default function TeacherSettingsPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto py-10 px-4 bg-white dark:bg-background rounded-2xl shadow-md">
+    <div className="container mx-auto px-4 py-10 max-w-7xl">
        
       
       <h2 className="text-3xl font-bold mb-1">Settings & Preferences</h2>
