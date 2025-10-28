@@ -33,6 +33,7 @@ export function Sidebar({ activeTab, setActiveTab, pendingRequests }: SidebarPro
 
   const navItems = [
     { id: "overview", label: "Overview", icon: GraduationCap },
+     { id: "new-student", label: "New Student", icon: UserPlus },
     { id: "add-drop", label: "Add/Drop Requests", icon: FileEdit, badge: pendingRequests },
     // Verify Payments, View Schedules and Register Students removed per request
     { id: "reports", label: "Reports", icon: FileText },

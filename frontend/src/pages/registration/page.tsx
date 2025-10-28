@@ -6,6 +6,7 @@ import { dataStore } from "@/lib/data-store"
 import { AddDropRequests } from "@/components/registration/add-drop-requests"
 // PaymentVerification and ScheduleViewer removed per request
 import { ReportsDashboard } from "@/components/registration/reports-dashboard"
+import { NewStudentRegistration } from "@/components/registration/new-student-registration"
 // NewStudentRegistration removed per request
 import { AcademicRecords } from "@/components/registration/academic-records"
 import { Sidebar } from "@/components/registration/sidebar"
@@ -19,6 +20,7 @@ import { UserPlus, FileEdit, FileText, BookOpen, ClipboardList } from "lucide-re
 
 type TabType =
   | "overview"
+  | "new-student"
   | "add-drop"
   | "reports"
   | "academic"
@@ -165,7 +167,8 @@ export default function RegistrationPortal() {
             </div>
           )}
 
-          {/* New student / Register student / payment / schedule pages removed */}
+          {/* New student / Register student / payment / schedule pages */}
+          {activeTab === "new-student" && <NewStudentRegistration />}
           {activeTab === "add-drop" && <AddDropRequests />}
           {activeTab === "reports" && <ReportsDashboard />}
           {activeTab === "academic" && <AcademicRecords />}
