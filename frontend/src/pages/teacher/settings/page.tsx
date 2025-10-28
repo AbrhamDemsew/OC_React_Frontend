@@ -33,12 +33,7 @@ export default function TeacherSettingsPage() {
   return (
     <div className="max-w-3xl mx-auto py-10 px-4 bg-white dark:bg-background rounded-2xl shadow-md">
        
-      <div className="flex items-center justify-between mb-6">
-        <Link href="/teacher/dashboard">
-          <Button variant="outline">&larr; Back to Dashboard</Button>
-        </Link>
-        <div />
-      </div>
+      
       <h2 className="text-3xl font-bold mb-1">Settings & Preferences</h2>
       <p className="text-muted-foreground mb-8">Configure system settings and preferences</p>
 

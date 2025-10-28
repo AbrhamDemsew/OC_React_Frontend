@@ -9,6 +9,9 @@ import { UpcomingClasses } from "@/components/teacher/upcoming-classes"
 import { RecentActivity } from "@/components/teacher/recent-activity"
 import { mockTeacherProfile, mockTeacherCourses } from "@/lib/mock-data"
 import { Loader2 } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { FileText, ClipboardList, Settings } from "lucide-react"
 
 export default function TeacherDashboard() {
   const router = useRouter()
@@ -67,8 +70,47 @@ export default function TeacherDashboard() {
             <TeacherCourseList courses={mockTeacherCourses} />
             {/* <UpcomingClasses courses={mockTeacherCourses} /> */}
           </div>
-          <div>
-            {/* <RecentActivity /> */}
+
+          {/* Right column: Quick Actions (beside My Courses) and Recent Activity */}
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <div>
+                  <CardTitle>Quick Actions</CardTitle>
+                  <CardDescription>Common teacher tasks</CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 gap-3">
+                  <Button variant="outline" className="justify-start gap-3" onClick={() => router.push('/teacher/manage-grades')}>
+                    <FileText className="h-4 w-4" />
+                    <span>Submit Grades</span>
+                  </Button>
+
+                  <Button variant="outline" className="justify-start gap-3" onClick={() => router.push('/teacher/attendance')}>
+                    <ClipboardList className="h-4 w-4" />
+                    <span>Take Attendance</span>
+                  </Button>
+
+                  <Button variant="outline" className="justify-start gap-3" onClick={() => router.push('/teacher/settings')}>
+                    <Settings className="h-4 w-4" />
+                    <span>Settings</span>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent activity placeholder */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+                <CardDescription>Recent class and student interactions</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {/* If RecentActivity component is available, render it; otherwise keep placeholder */}
+                <RecentActivity />
+              </CardContent>
+            </Card>
           </div>
         </div>
       </main>
